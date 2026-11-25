@@ -1,6 +1,6 @@
 {
-  "short_name": "Pete's Repos",
-  "name": "Pete's Github Repos",
+  "short_name": "Petteri K.",
+  "name": "Petteri Kaikkonen",
   "icons": [
     {
       "src": "favicon.ico",
@@ -44,7 +44,7 @@
     }
   ],
   "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "display": "browser",
+  "theme_color": "#17322c",
+  "background_color": "#f5f6f2"
 }

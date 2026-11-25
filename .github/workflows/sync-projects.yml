@@ -1,0 +1,24 @@
+name: Sync projects
+on:
+  schedule: [{ cron: "17 5 * * *" }]   # daily
+  workflow_dispatch:
+  push:
+    paths: [".github/scripts/sync_projects.py", "index.html"]
+permissions:
+  contents: write
+concurrency: sync-projects
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/sync_projects.py --selftest
+      - run: python3 .github/scripts/sync_projects.py
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Commit if the project list changed
+        run: |
+          git diff --quiet -I 'sync:stamp' && exit 0   # date-only change: skip
+          git config user.name "portfolio-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Sync project list from GitHub"
+          git pull --rebase && git push

@@ -1,0 +1,130 @@
+# Brand and PR playbook
+
+Source of truth for how Petteri Kaikkonen is presented on this site, LinkedIn and GitHub.
+Any person or agent updating public copy reads this first.
+
+## Positioning
+
+**One line:** Agile delivery leader who builds with AI hands-on.
+
+**Why it is rare:** Most AI builders have never run a multi-vendor program, and most program
+managers have never shipped an AI system. Petteri has done both:
+
+- 19 years of software delivery (2007–today): test analyst, test manager, development manager at
+  OP Financial Group, then program and project manager, QA manager, agile coach and stream lead at Deloitte (2019–present).
+- 2026: complete systems built hands-on with AI agents, each with CI, tests and measurements.
+
+**Target roles:** AI transformation or AI delivery lead; program or project manager for AI and
+data initiatives; head of QA/quality engineering for teams adopting AI; agile coach for
+AI-assisted development.
+
+**Proof points to repeat** (verifiable on LinkedIn or in public repos):
+- Seven-figure budget, 30+ product owners, 100+ products, 40+ vendors (OP, Development Manager)
+- Multi-vendor, multi-project transformation program for a financial-sector client (Deloitte)
+- QA tooling moved from on-premises to SaaS; test data strategy that enabled continuous delivery
+- ISTQB Advanced Test Manager, ITIL Foundation
+- On-device computer vision with YOLOv8 and ArcFace, 113+ tests (clairvoyant-optics)
+- LLM agent skill running in Docker (spotify-curator)
+- Architecture chosen from benchmarks: 0.30× vs 1.36× realtime (pvr-cubox-fleet)
+
+## Voice
+
+- Plain, specific, measured. Numbers and named technologies over adjectives.
+- Never "expert", "guru", "passionate", "visionary", "from good to great". Show the artefact.
+- AI is a co-developer, not magic: say what the agent did and what the human decided.
+- Client names stay confidential. Industry and scale are fine.
+- English for reach; Finnish posts are fine for Finnish-only projects.
+
+## LinkedIn refresh
+
+### Fix first (the profile is "dusty" because of these)
+
+1. **Current role is missing.** Add the Aug 2026 stream lead engagement as the newest role under Deloitte.
+2. **Phone, email and WeChat are in the About text**, readable by anyone and by scrapers. Move them to the
+   Contact info section, which only connections see.
+3. **Portfolio link** points to petekaik.github.io; use https://gitpages.morgeweb.com/ (the same site).
+   Drop the Docker Hub link; those images are from 2019.
+4. **Top skills** are SDLC, Corporate Advisory and QA Management. Replace with: AI-assisted software
+   development, Agile program management, Quality engineering. Keep SAFe, ITIL, Azure DevOps lower down.
+5. **Deloitte appears as three separate entries.** Merge them into one, Deloitte 2019–present, with the roles inside.
+6. **Add a Featured section**: the portfolio, clairvoyant-optics, spotify-curator.
+7. Turn on **Open to work** for recruiters only, if you want that, with the target roles above.
+
+### Headline (220 characters max)
+
+Agile delivery leader who builds with AI | 19 years in software quality, programs and DevOps | Deloitte, ex-OP | Shipping AI-built systems end to end
+
+### About
+
+I lead software delivery, and I build with AI myself.
+
+For 19 years I've worked on how software gets shipped well: from test automation and performance
+testing at OP Financial Group, to running a seven-figure development budget across 100+ products
+and 40+ vendors, to program and QA leadership in Deloitte's consulting projects for banks,
+industry and the public sector.
+
+Alongside client work I build complete systems with AI agents as co-developers: on-device
+computer vision for macOS, an LLM agent that curates music, fleet monitoring, a signed package
+repository, a TV app and a custom sensor board. Agents write much of the code. I set the
+architecture, review every change and decide what ships, the same job I did for delivery teams.
+
+That gives me both views of AI adoption: what it takes to run it as a program, and what actually
+happens when a team builds with it.
+
+Currently Migration and Reconciliation Stream Lead and Cutover Lead in a core business platform
+renewal for a financial-sector client.
+
+Interested in: AI delivery and transformation roles, program leadership for AI and data
+initiatives, quality engineering for teams adopting AI.
+
+Portfolio and code: https://gitpages.morgeweb.com/
+
+### Experience rewrites (paste into each role)
+
+**Deloitte Finland, 2019–present** (merge the three entries; the current engagement goes first)
+Program and project leadership in multi-vendor IT programs for financial, industrial and
+public-sector clients.
+- Program Manager for a multi-vendor, multi-project systems transformation (financial sector)
+- Project and cutover manager: payroll implementation, finance-function ramp-up, credit-risk stream
+- Governance review of a large public-transport development program run in hybrid-agile format
+- QA lead for a Nordic end-user device upgrade rollout
+- Agile coaching with Azure DevOps; ITIL service discovery and Jira Service Management rollout
+
+**OP Financial Group, Development Manager, 2017–2019**
+Seven-figure annual budget, 30+ product owners, 100+ products and services, 40+ vendors.
+Introduced SAFe and Lean-Agile practice and DevOps culture. Built the governance and tooling for
+external resourcing, giving tighter control of pricing and cost variance. Brought in solutions
+with potential for seven-figure annual savings.
+
+**OP Financial Group, Test Manager, 2013–2016**
+Moved QA tooling from on-premises to SaaS. Owned budget and roadmap for QA environments and
+tools. Product owner for test data management; wrote the organisation-wide test data strategy
+that enabled continuous delivery while enforcing data security.
+
+**OP Financial Group, Application Manager, 2012–2013**
+Built a central support team for test environments with root-cause analysis and automated
+monitoring, cutting testers' lost time.
+
+**OP Financial Group, Test Analyst, 2007–2011**
+Built the performance testing framework (LoadRunner) and test automation lab (QuickTest Pro).
+
+**Deloitte, newest role: Migration and Reconciliation Stream Lead, financial-sector client, Aug 2026–present**
+Migration and Reconciliation Stream Lead and Interim Project Manager for a financial-sector
+client. Client-side representative in a multi-year, multi-system, multi-vendor core business
+platform renewal run with agile methods. Additional role: Cutover Lead.
+
+## The PR team
+
+| Who | What | When |
+|---|---|---|
+| `Sync projects` GitHub Action | Rebuilds the project timeline and lists in `index.html` from the GitHub API; commits only if something changed | Daily 05:17 UTC, on push, or manually from the Actions tab |
+| You | Curate `FEATURED` blurbs and `LIVE` links in `.github/scripts/sync_projects.py`; edit the Career section in `index.html` | When a project or role is worth showing |
+| Weekly AI routine (optional) | Reviews the last week's repo activity, proposes blurb updates as a PR and drafts one LinkedIn post following this file | Weekly, once you approve setting it up |
+
+### Release-to-post checklist
+
+1. Repo has a one-sentence description and a README that opens with what it does and why.
+2. Add it to `FEATURED` if it is among the best 6–8; drop the weakest one.
+3. Post on LinkedIn within a week: the problem, one decision you made, one number, the link.
+   Tie it back to delivery: what this teaches about running AI work in a team.
+4. Pin the repo on your GitHub profile if it is featured here.
