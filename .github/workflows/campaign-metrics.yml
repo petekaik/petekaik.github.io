@@ -1,0 +1,48 @@
+name: Campaign metrics
+# Daily snapshot of portfolio, GitHub and (hand-entered) LinkedIn numbers into
+# daily.csv on the campaign-metrics branch. Run it by hand to enter LinkedIn numbers.
+on:
+  schedule: [{ cron: "47 6 * * *" }]   # daily
+  workflow_dispatch:
+    inputs:
+      li_date: { description: "Date the LinkedIn numbers are from (YYYY-MM-DD, empty = today)", required: false }
+      li_profile_views_7d: { description: "LinkedIn profile views, last 7 days", required: false }
+      li_search_7d: { description: "LinkedIn search appearances, last 7 days", required: false }
+      li_followers: { description: "LinkedIn followers", required: false }
+      li_impressions_7d: { description: "LinkedIn post impressions, last 7 days", required: false }
+permissions:
+  contents: write
+concurrency: campaign-metrics
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/campaign_metrics.py --selftest
+      - name: Check out the data branch
+        run: |
+          if git fetch origin campaign-metrics; then
+            git worktree add -B campaign-metrics data origin/campaign-metrics
+          else
+            git worktree add --orphan -b campaign-metrics data
+          fi
+      - run: python3 .github/scripts/campaign_metrics.py collect data/daily.csv
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          METRICS_GH_TOKEN: ${{ secrets.METRICS_GH_TOKEN }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          GOATCOUNTER_CODE: petekaik
+          LI_DATE: ${{ inputs.li_date }}
+          LI_PROFILE_VIEWS_7D: ${{ inputs.li_profile_views_7d }}
+          LI_SEARCH_7D: ${{ inputs.li_search_7d }}
+          LI_FOLLOWERS: ${{ inputs.li_followers }}
+          LI_IMPRESSIONS_7D: ${{ inputs.li_impressions_7d }}
+      - name: Commit the new numbers
+        working-directory: data
+        run: |
+          git add daily.csv
+          git diff --cached --quiet && exit 0
+          git config user.name "campaign-metrics[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Metrics $(date -u +%F)"
+          git push origin campaign-metrics
