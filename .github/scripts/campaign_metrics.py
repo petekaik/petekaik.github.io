@@ -21,6 +21,7 @@ import pathlib
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 
 USER = os.environ.get("GH_USER", "petekaik")
@@ -37,8 +38,11 @@ def get(url, token=None):
     req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "campaign-metrics"})
     if token:
         req.add_header("Authorization", f"Bearer {token}")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{e.code} {url.split('?')[0]}: {e.read()[:200]!r}") from None
 
 
 def load(path):
@@ -83,11 +87,12 @@ def site(today):
         return {}
     base = f"https://{code}.goatcounter.com/api/v0/stats"
     first = dt.date.fromisoformat(today) - dt.timedelta(days=13)
-    q = urllib.parse.urlencode({"start": f"{first}T00:00:00Z", "end": f"{today}T23:59:59Z"})
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # end may not be in the future
+    q = urllib.parse.urlencode({"start": f"{first}T00:00:00Z", "end": now})
     rows = {(s["day"][:10], "site", "visitors"): s["daily"] for s in get(f"{base}/total?{q}", tok)["stats"]}
     for i in range(14):
         d = first + dt.timedelta(days=i)
-        q = urllib.parse.urlencode({"start": f"{d}T00:00:00Z", "end": f"{d}T23:59:59Z", "limit": 20})
+        q = urllib.parse.urlencode({"start": f"{d}T00:00:00Z", "end": min(f"{d}T23:59:59Z", now), "limit": 20})
         for s in get(f"{base}/toprefs?{q}", tok)["stats"]:
             rows[(str(d), "site", f"ref:{s['name'] or '(direct)'}")] = s["count"]
         time.sleep(0.3)  # API limit is 4 requests a second
