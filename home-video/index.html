@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home video, measured first · Petteri Kaikkonen</title>
+<meta name="description" content="Five repositories, one home video pipeline: DVB recording on a NAS, batch transcoding on two ARM boards, Jellyfin playback, cameras on the TV and monitoring over the fleet. The main design choices came from measurements.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1522" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Home video, measured first">
+<meta property="og:description" content="Five repositories, one pipeline. Hardware encode at 1.83× realtime, a kernel driver crash, and a fleet design chosen from benchmarks.">
+<meta property="og:url" content="https://gitpages.morgeweb.com/home-video/">
+<link rel="canonical" href="https://gitpages.morgeweb.com/home-video/">
+<link rel="icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../images/icons/apple-icon-180x180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Martian+Mono:wdth,wght@75..112,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap">
+<style>
+@view-transition { navigation: auto; }
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(oklch(96.5% .014 85), oklch(18% .028 258));
+  --card:  light-dark(oklch(99% .006 85),   oklch(22.5% .03 258));
+  --ink:   light-dark(oklch(22% .05 262),   oklch(94% .012 85));
+  --muted: light-dark(oklch(43% .04 262),   oklch(76% .03 255));
+  --rule:  light-dark(oklch(82% .022 85),   oklch(34% .03 258));
+  --grid:  light-dark(oklch(91% .016 85),   oklch(25% .03 258));
+  --signal: light-dark(oklch(52% .2 33),    oklch(82% .16 82));
+  --on-signal: light-dark(#fff, oklch(18% .03 258));
+  --board-bg: oklch(16% .03 258);
+  --board-ink: oklch(92% .02 85);
+  --board-dim: oklch(72% .03 255);
+  --board-amber: oklch(82% .16 82);
+  --display: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.125rem/1.55 var(--serif); font-optical-sizing: auto;
+  padding: env(safe-area-inset-top) max(1.25rem, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(1.25rem, env(safe-area-inset-left));
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 100% 2.5rem; background-attachment: local;
+}
+main, footer { max-width: 76rem; margin-inline: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--signal); }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: .5rem; background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 10; font: 600 .8rem var(--mono); }
+.skip:focus { left: .5rem; }
+.mono { font: 500 .72rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+
+section { margin-block: clamp(3.5rem, 9vw, 7rem); counter-increment: sec; }
+main { counter-reset: sec; }
+section > h2 {
+  font: 500 clamp(2rem, 1.2rem + 3.4vw, 3.4rem)/1.05 var(--display); letter-spacing: -.02em; margin: 0 0 1rem;
+  display: grid; gap: .6rem; text-wrap: balance;
+}
+section > h2::before {
+  content: "Part " counter(sec, decimal-leading-zero); font: 500 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--signal); display: flex; align-items: center; gap: .8rem;
+  background: linear-gradient(var(--rule), var(--rule)) right center / calc(100% - 0px) 1px no-repeat;
+}
+.lede { max-width: 46rem; color: var(--muted); text-wrap: pretty; margin: 0 0 1.75rem; }
+.flow { max-width: 46rem; margin: 0 0 1.25rem; text-wrap: pretty; }
+.flow strong { font-weight: 600; }
+
+/* hero */
+.hero { padding-top: clamp(1.5rem, 5vw, 3.5rem); display: grid; gap: 2.5rem; }
+.topbar { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); border-bottom: 1px solid var(--ink); padding-bottom: .6rem; }
+.topbar b { color: var(--ink); font-weight: 600; }
+.hero h1 { font: 600 clamp(3.2rem, 1rem + 11vw, 8.5rem)/.92 var(--display); letter-spacing: -.035em; margin: 0 0 1.5rem; }
+.hero h1 em { font-style: normal; font-weight: 300; color: var(--signal); }
+.hero p.intro { font-size: clamp(1.2rem, 1rem + .8vw, 1.5rem); line-height: 1.4; max-width: 34rem; margin: 0 0 1.75rem; text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cta a { font: 500 .78rem/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--ink); padding: .85rem 1.1rem; min-height: 2.75rem; display: inline-flex; align-items: center; gap: .6rem; transition: background .15s, color .15s; }
+.cta a:first-child { background: var(--ink); color: var(--paper); }
+.cta a:first-child::after { content: "→"; }
+.cta a:hover { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+@media (width >= 60rem) { .hero { grid-template-columns: 1.25fr 1fr; align-items: end; column-gap: 4rem; } .topbar { grid-column: 1 / -1; } }
+
+/* measurement board */
+.board { background: var(--board-bg); color: var(--board-ink); padding: 1.1rem 1.25rem 1.25rem; border-radius: 3px; box-shadow: 0 1px 0 oklch(100% 0 0 / .08) inset, 0 20px 40px -24px oklch(10% .05 258 / .6); font-family: var(--mono); }
+.board-h { display: flex; justify-content: space-between; gap: 1rem; color: var(--board-dim); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; padding-bottom: .8rem; border-bottom: 1px dashed oklch(40% .03 258); }
+.board dl { margin: 0; }
+.board dl > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; padding-block: .7rem; border-bottom: 1px solid oklch(26% .03 258); align-items: baseline; }
+.board dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.board dt { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--board-dim); }
+.board dd { margin: 0; font-size: .8rem; line-height: 1.5; color: var(--board-amber); font-weight: 500; letter-spacing: .01em; }
+.board dd b { color: var(--board-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; font: 600 .62rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: .22rem .45rem; border: 1px solid currentColor; margin-left: .4rem; vertical-align: .08em; }
+.board .src { display: block; margin-top: .25rem; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--board-dim); font-weight: 500; }
+.board a.src { text-decoration: underline; }
+.board a:focus-visible { outline-color: var(--board-amber); }
+@media (prefers-reduced-motion: no-preference) {
+  .board dl > div { animation: flipin .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 90ms + 150ms); transform-origin: 50% 0; }
+  @keyframes flipin { from { opacity: 0; transform: perspective(400px) rotateX(-70deg); } }
+}
+
+/* pipeline diagram */
+.pipefig { margin: 0 0 2.5rem; }
+.pipe { display: block; width: min(100%, 26rem); height: auto; margin-inline: auto; }
+.pipe .bx { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; }
+.pipe .bx.watch { stroke: var(--signal); stroke-dasharray: 5 4; }
+.pipe .pt { fill: var(--ink); font: 500 12px var(--mono); letter-spacing: .02em; }
+.pipe .ps { fill: var(--muted); font: 400 9.5px var(--mono); letter-spacing: .02em; }
+.pipe .ln { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.pipe .ln.dash { stroke: var(--signal); stroke-dasharray: 4 4; }
+.pipe .ah { fill: var(--muted); }
+.fig-note { margin: .6rem 0 0; color: var(--muted); font: 500 .68rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; text-align: center; }
+
+/* runbook */
+.career { list-style: none; margin: 0; padding: 0 0 0 1.6rem; border-left: 2px solid var(--ink); display: grid; gap: 0; }
+.career > li { position: relative; padding: 0 0 2.25rem; display: grid; gap: .5rem; scroll-margin-top: 1.5rem; }
+.career > li:last-child { padding-bottom: 0; }
+.career > li::before { content: ""; position: absolute; left: calc(-1.6rem - 7px); top: .35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.career > li:first-child::before { background: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 4px color-mix(in oklab, var(--signal) 22%, transparent); }
+.career .step { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; color: var(--muted); font: 500 .72rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.career .step b { color: var(--ink); font-weight: 700; }
+.career h3 { font: 500 clamp(1.4rem, 1.1rem + 1vw, 1.9rem)/1.15 var(--display); letter-spacing: -.01em; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.career h3 a { text-decoration: none; }
+.career h3 a:hover { text-decoration: underline; color: var(--signal); }
+.career p { margin: 0; max-width: 46rem; text-wrap: pretty; }
+.career p strong { font-weight: 600; }
+@media (width >= 56rem) {
+  .career { padding-left: 0; border-left: 0; }
+  .career > li { grid-template-columns: 13rem 1fr; column-gap: 3rem; padding-bottom: 2.5rem; border-left: 0; }
+  .career > li::before { display: none; }
+  .career .step { grid-column: 1; grid-row: 1 / span 3; flex-direction: column; align-items: flex-start; border-top: 2px solid var(--ink); padding-top: .8rem; }
+  .career > li:first-child .step { border-top-color: var(--signal); }
+  .career > li > h3, .career > li > p { grid-column: 2; }
+  .career > li > h3 { border-top: 2px solid var(--ink); padding-top: .8rem; margin-top: 0; }
+  .career > li:first-child > h3 { border-top-color: var(--signal); }
+}
+
+/* footer */
+footer { margin-block: 5rem 3rem; border-top: 2px solid var(--ink); padding-top: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; color: var(--muted); font: 500 .72rem/1.5 var(--mono); letter-spacing: .04em; }
+footer a { color: var(--ink); }
+
+@media print {
+  body { background: #fff; color: #000; }
+  .board { background: #fff; color: #000; border: 1px solid #000; box-shadow: none; }
+  .board * { color: #000 !important; }
+}
+</style>
+<script data-goatcounter="https://petekaik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+<main>
+  <header class="hero">
+    <div class="topbar mono"><span><b>Case story</b> · Home video pipeline</span><span><a href="../">petekaik · portfolio</a></span></div>
+    <div>
+      <h1>Measured,<br><em>then built</em></h1>
+      <p class="intro">A home video pipeline: DVB broadcast recorded on a NAS, transcoded in batch on two small ARM boards, served by Jellyfin, with live cameras on the TV and a monitor over the fleet. Five public repositories and one spin-off for an older Samsung TV, and the numbers behind what was built, and what was not.</p>
+      <nav class="cta" aria-label="Page sections">
+        <a href="#measurements">Skip to the numbers</a>
+        <a href="../">Portfolio</a>
+        <a href="https://github.com/petekaik" rel="me">GitHub</a>
+      </nav>
+    </div>
+    <aside class="board" aria-label="Headline measurements">
+      <div class="board-h"><span>Headline numbers</span><span>× realtime</span></div>
+      <dl>
+        <div style="--i:0"><dt>Encode</dt><dd><b>1.83×</b> hardware vs <b>0.43×</b> software, 1080p on the NAS <a class="src" href="https://github.com/petekaik/qnap-pvr/blob/204b36844c8378809e2407a38cfd1a47ddbaeebb/docs/benchmarks.md?plain=1#L33-L34">Source</a></dd></div>
+        <div style="--i:1"><dt>Decode</dt><dd><b>7.1×</b> hardware vs <b>4.7×</b> software, 1080i recording <a class="src" href="https://github.com/petekaik/qnap-pvr/blob/204b36844c8378809e2407a38cfd1a47ddbaeebb/docs/benchmarks.md?plain=1#L35-L36">Source</a></dd></div>
+        <div style="--i:2"><dt>Full path</dt><dd>Hardware pipeline crashed the driver on run one <span class="chip">Not enabled</span> <a class="src" href="https://github.com/petekaik/qnap-pvr/blob/204b36844c8378809e2407a38cfd1a47ddbaeebb/docs/benchmarks.md?plain=1#L58-L78">Source</a></dd></div>
+        <div style="--i:3"><dt>Fleet</dt><dd>Live transcode <b>0.30×</b> vs video copy <b>1.36×</b> → transcode in batch <a class="src" href="https://github.com/petekaik/pvr-cubox-fleet/blob/5f91c1f7f483ad4054aa6e3ba67820c9bb6749cd/README.md?plain=1#L18-L24">Source</a></dd></div>
+      </dl>
+    </aside>
+  </header>
+
+  <section id="story" aria-labelledby="story-h">
+    <h2 id="story-h">Five repositories, one system</h2>
+    <p class="lede">Ordered as the signal flows: a broadcast becomes a recording, recordings become a batch-processed library, and the library and the cameras end up on the TV. One part watches the rest.</p>
+
+    <figure class="pipefig" aria-label="Pipeline diagram. Signal flows top to bottom through five stages; the monitor connects to the fleet with a dashed line.">
+      <svg class="pipe" viewBox="0 0 360 452" role="img" aria-labelledby="pipe-t pipe-d">
+        <title id="pipe-t">Home video pipeline</title>
+        <desc id="pipe-d">A DVB tuner stick, enabled by self-built kernel modules, feeds the recorder on the NAS. Two netbooted ARM boards batch-process the recordings, Jellyfin serves the library to viewers, and a monitor watches the fleet.</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+        </defs>
+        <g>
+          <rect class="bx" x="8" y="8" width="240" height="64" rx="3"/>
+          <text class="pt" x="20" y="33">DVB-T/T2 tuner</text>
+          <text class="ps" x="20" y="51">Hauppauge WinTV-dualHD stick</text>
+          <path class="ln" d="M128 74 V96" marker-end="url(#arr)"/>
+
+          <rect class="bx" x="8" y="102" width="240" height="64" rx="3"/>
+          <text class="pt" x="20" y="127">qnap-driver-builder</text>
+          <text class="ps" x="20" y="145">DVB modules the QTS kernel omits</text>
+          <path class="ln" d="M128 168 V190" marker-end="url(#arr)"/>
+
+          <rect class="bx" x="8" y="196" width="240" height="64" rx="3"/>
+          <text class="pt" x="20" y="221">qnap-pvr</text>
+          <text class="ps" x="20" y="239">TVheadend records on the NAS</text>
+          <text class="ps" x="20" y="253">Jellyfin serves the library</text>
+          <path class="ln" d="M128 262 V284" marker-end="url(#arr)"/>
+
+          <rect class="bx" x="8" y="290" width="240" height="64" rx="3"/>
+          <text class="pt" x="20" y="315">pvr-cubox-fleet</text>
+          <text class="ps" x="20" y="333">2× netbooted CuBox nodes</text>
+          <text class="ps" x="20" y="347">batch transcode, i.MX6 encoder</text>
+          <path class="ln" d="M128 356 V378" marker-end="url(#arr)"/>
+
+          <rect class="bx" x="8" y="384" width="240" height="64" rx="3"/>
+          <text class="pt" x="20" y="409">Watch</text>
+          <text class="ps" x="20" y="427">Jellyfin library, cameras via</text>
+          <text class="ps" x="20" y="441">webos-webcam-viewer on the TV</text>
+
+          <path class="ln dash" d="M248 322 H262"/>
+          <rect class="bx watch" x="262" y="290" width="90" height="64" rx="3"/>
+          <text class="pt" x="270" y="315">sentinel</text>
+          <text class="ps" x="270" y="333">fleet</text>
+          <text class="ps" x="270" y="347">monitoring</text>
+        </g>
+      </svg>
+      <figcaption class="fig-note">Signal flows top to bottom. The dashed line is monitoring, not video.</figcaption>
+    </figure>
+
+    <ol class="career" aria-label="The five parts, in signal order">
+      <li id="p1"><div class="step"><b>P1</b><span>Prerequisite</span></div><h3><a href="https://github.com/petekaik/qnap-driver-builder">qnap-driver-builder</a></h3>
+        <p>Recording starts below the operating system: the vendor kernel ships without DVB support. This builds the DVB kernel modules QNAP's stock QTS kernel omits, so a Hauppauge WinTV-dualHD DVB-T/T2 stick works on the NAS at all.</p></li>
+      <li id="p2"><div class="step"><b>P2</b><span>Record</span></div><h3><a href="https://github.com/petekaik/qnap-pvr">qnap-pvr</a></h3>
+        <p>Containerised TVheadend as the DVB recording backend, containers for batch transcoding and Jellyfin for the viewing side. Whether the NAS graphics hardware can take over transcoding is still open: see <a href="#measurements">the numbers</a>.</p></li>
+      <li id="p3"><div class="step"><b>P3</b><span>Transcode</span></div><h3><a href="https://github.com/petekaik/pvr-cubox-fleet">pvr-cubox-fleet</a></h3>
+        <p>Two network-booted CuBox nodes batch-process the recording library: deinterlacing on the CPU, H.264 encoding on the i.MX6 hardware, a design chosen from measurements, so Jellyfin can direct-play the results.</p></li>
+      <li id="p4"><div class="step"><b>P4</b><span>Watch</span></div><h3><a href="https://github.com/petekaik/webos-webcam-viewer">webos-webcam-viewer</a></h3>
+        <p>The TV end of the system: live IP cameras on an LG TV, driven entirely by the remote. Plain ES5 because webOS 4 ships Chromium 53; motion alerts arrive from one HTTP request.</p></li>
+      <li id="p5"><div class="step"><b>P5</b><span>Monitor</span></div><h3><a href="https://github.com/petekaik/sentinel">sentinel</a></h3>
+        <p>A fleet you cannot see is a fleet you are guessing about. Monitoring where UNKNOWN is a first-class result, not a guess: standard-library Python, one SQLite store, and a dashboard designed to be the fleet's only dead-man switch.</p></li>
+    </ol>
+  </section>
+
+  <section id="spinoff" aria-labelledby="s-h">
+    <h2 id="s-h">Spin-off: an old Samsung TV</h2>
+    <p class="lede">A Jellyfin client for a 2014 Samsung 4K TV, adapted from the community <a href="https://github.com/oherau/jellyfin-samsung-orsay-os">jellyfin-samsung-orsay-os</a> app (version 2.2.6) to work with a current server. Code: <a href="https://github.com/petekaik/jellyfin-orsay-tv">jellyfin-orsay-tv</a>.</p>
+    <p class="flow">The TV runs Samsung's pre-Tizen platform on a 2014 browser engine, and its firmware stayed closed. The app is installed through the TV's own developer sync from a small app server on a laptop.</p>
+    <p class="flow">Changes to the community client: it calls the paths and sends the sign-in token the way Jellyfin 12 expects, it tries the home server first, and it offers Quick Connect, so signing in takes a short code instead of typing a password with the remote.</p>
+    <p class="flow">On the TV, sign-in worked and the interface was usable but laggy. Playing a recording was not: the client compared a list of container names to a single name, concluded it could not play the file, and asked the NAS to transcode it in software, at about <strong>2.5 frames per second where 25 were needed</strong>. The fix makes it request direct play instead.</p>
+    <p class="flow"><strong>Status:</strong> the playback fix has not been confirmed on the TV. An added build step that lets TV apps be written in modern JavaScript produces ES5 output, but that has not run on the TV either.</p>
+  </section>
+
+  <section id="measurements" aria-labelledby="m-h">
+    <h2 id="m-h">The numbers that shaped it</h2>
+    <p class="lede">What was measured, and what it changed. Speeds are throughput in multiples of realtime; where quality was not compared, it says so.</p>
+
+    <aside class="board" aria-label="Benchmark log">
+      <div class="board-h"><span>Benchmark log</span><span>Throughput · × realtime</span></div>
+      <dl>
+        <div style="--i:0"><dt>13 Nov 2026</dt><dd>TV playback of a recording: software transcode on the NAS at about <b>2.5</b> of the <b>25</b> frames per second needed <a class="src" href="https://github.com/petekaik/qnap-pvr/blob/204b36844c8378809e2407a38cfd1a47ddbaeebb/docs/benchmarks.md?plain=1#L80-L84">Source</a></dd></div>
+        <div style="--i:0"><dt>13 Nov 2026</dt><dd>Encode, 1080p sample, NAS Celeron J1900: hardware H.264 <b>1.83×</b> vs libx264 veryfast <b>0.43×</b>. Throughput only, picture quality was not compared <a class="src" href="https://github.com/petekaik/qnap-pvr/blob/204b36844c8378809e2407a38cfd1a47ddbaeebb/docs/benchmarks.md?plain=1#L33-L34">Source</a></dd></div>
+        <div style="--i:1"><dt>27 Nov 2026</dt><dd>Decode, 1080i recording, 30 s clip: software <b>4.7×</b> vs hardware <b>7.1×</b> <a class="src" href="https://github.com/petekaik/qnap-pvr/blob/204b36844c8378809e2407a38cfd1a47ddbaeebb/docs/benchmarks.md?plain=1#L35-L36">Source</a></dd></div>
+        <div style="--i:2"><dt>27 Nov 2026</dt><dd>Full hardware pipeline (decode, deinterlace and encode together) crashed the kernel graphics driver on its first run <span class="chip">Not enabled</span> <a class="src" href="https://github.com/petekaik/qnap-pvr/blob/204b36844c8378809e2407a38cfd1a47ddbaeebb/docs/benchmarks.md?plain=1#L58-L78">Source</a></dd></div>
+        <div style="--i:3"><dt>29 Nov 2026</dt><dd>Software rerun on the NAS. Encode, three identical runs: <b>0.11×</b>, then <b>0.45×</b> and <b>0.48×</b>. Decode, two runs: <b>4.3×</b> and <b>5.1×</b> <a class="src" href="https://github.com/petekaik/qnap-pvr/blob/204b36844c8378809e2407a38cfd1a47ddbaeebb/docs/benchmarks.md?plain=1#L38-L42">Source</a></dd></div>
+        <div style="--i:3"><dt>Fleet</dt><dd>Live transcode <b>0.30×</b> vs video copy <b>1.36×</b> → transcode in batch, direct play for everything after <a class="src" href="https://github.com/petekaik/pvr-cubox-fleet/blob/5f91c1f7f483ad4054aa6e3ba67820c9bb6749cd/README.md?plain=1#L18-L24">Source</a></dd></div>
+      </dl>
+    </aside>
+
+    <p class="flow">On the NAS, the hardware path was faster where it was measured: encoding at <strong>1.83× realtime against 0.43×</strong> for the software preset on one sample, and decoding a recording at <strong>7.1× against 4.7×</strong>. A software-only rerun on 29 November showed how much single figures move on a busy machine: the same encode command gave <strong>0.11×</strong> on its first run and <strong>0.45×</strong> and <strong>0.48×</strong> on the next two. The first run of decode, deinterlace and encode together crashed the kernel's graphics driver. It ran once and was not retried on a machine that runs other services, so the path is not enabled. The earlier camera work had listed this hardware route but never tested it.</p>
+    <p class="flow">The ARM boards had their own measurement. Live transcoding could not keep pace with playback (<strong>0.30× realtime</strong>, most of it software deinterlacing), while copying the video and converting only the audio ran at <strong>1.36×</strong> (<a href="https://github.com/petekaik/pvr-cubox-fleet/blob/5f91c1f7f483ad4054aa6e3ba67820c9bb6749cd/README.md?plain=1#L18-L24">source</a>). So the fleet does the heavy transcode once, in batch, and later viewing needs no video transcode.</p>
+    <p class="flow">That is the point of measuring first: it set the fleet's design, and it kept a faster-looking option out of production.</p>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">Who did what</h2>
+    <p class="lede">Built with AI agents as co-developer; decided by a human.</p>
+    <p class="flow">AI agents wrote much of the code across these projects: the kernel-module builds, the transcode plumbing, the TV apps, the monitor. A human set the direction, tested on the TV and decided what shipped, the same division of labour as on the <a href="../#how">main page</a>.</p>
+    <p class="flow">To keep this auditable, each row in the headline board and the benchmark log either links to where it was measured in a public repository or is marked not published, so a reviewer can see what can be checked without asking.</p>
+    <p class="flow">The plainest decision on this page is a "not yet": the NAS hardware measured faster in pieces, crashed when assembled, and stays off.</p>
+  </section>
+</main>
+<footer>
+  <span>Petteri Kaikkonen · <a href="../">Portfolio</a> · <a href="https://www.linkedin.com/in/petterikaikkonen/">LinkedIn</a> · <a href="https://github.com/petekaik">GitHub</a></span>
+  <span>Measurements from a home setup; single runs unless noted</span>
+  <span>Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies · <a href="https://petekaik.goatcounter.com/">Visitor data</a></span>
+</footer>
+</body>
+</html>
