@@ -227,7 +227,7 @@ footer a { color: var(--ink); }
 
     <ol class="career" aria-label="The five parts, in signal order">
       <li id="p1"><div class="step"><b>P1</b><span>Prerequisite</span></div><h3><a href="https://github.com/petekaik/qnap-driver-builder">qnap-driver-builder</a></h3>
-        <p>Recording starts below the operating system: the vendor kernel ships without DVB support. This builds the DVB kernel modules QNAP's stock QTS kernel omits, so a Hauppauge WinTV-dualHD DVB-T/T2 stick works on the NAS at all.</p></li>
+        <p>Recording starts below the operating system: the vendor kernel ships without DVB support. This builds the DVB kernel modules QNAP's stock QTS kernel omits, so a Hauppauge WinTV-dualHD DVB-T/T2 stick works on the NAS at all. It also builds the module that fixes the graphics-driver crash; both ship as a <a href="https://github.com/petekaik/qnap-driver-builder/releases/tag/ts-x51-qts5.2.9-20260514">prebuilt release</a> with checksums.</p></li>
       <li id="p2"><div class="step"><b>P2</b><span>Record</span></div><h3><a href="https://github.com/petekaik/qnap-pvr">qnap-pvr</a></h3>
         <p>Containerised TVheadend as the DVB recording backend, containers for batch transcoding and Jellyfin for the viewing side. The NAS graphics hardware now handles live transcoding, after a crash in its kernel driver was traced and fixed: see <a href="#measurements">the numbers</a>.</p></li>
       <li id="p3"><div class="step"><b>P3</b><span>Transcode</span></div><h3><a href="https://github.com/petekaik/pvr-cubox-fleet">pvr-cubox-fleet</a></h3>
