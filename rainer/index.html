@@ -168,8 +168,8 @@ footer a { color: var(--ink); }
     <aside class="board" aria-label="Headline numbers">
       <div class="board-h"><span>Headline numbers</span><span>7 to 9 Nov 2026, UTC</span></div>
       <dl>
-        <div style="--i:0"><dt>Shipped</dt><dd><b>9</b> fixes merged, deployed and verified, from <b>19</b> runs <span class="src">Private repo, cited by number</span></dd></div>
-        <div style="--i:1"><dt>Rolled back</dt><dd><b>1</b> fix merged, failed its production check and was reverted by the loop <span class="src">Private repo, cited by number</span></dd></div>
+        <div style="--i:0"><dt>Shipped</dt><dd><b>9</b> fixes merged, deployed and verified, from <b>19</b> runs <span class="src">Local run log, not published</span></dd></div>
+        <div style="--i:1"><dt>Rolled back</dt><dd><b>1</b> fix merged, failed its production check and was reverted by the loop <span class="src">Private repo PR #36, cited by number</span></dd></div>
         <div style="--i:2"><dt>Stop rule</dt><dd><b>3</b> consecutive failed attempts halt the loop <a class="src" href="https://github.com/petekaik/rainer-devloop/blob/main/devloop/devloop.py">Source</a></dd></div>
         <div style="--i:3"><dt>Tests</dt><dd><b>85</b> in the public repository, run in public CI <a class="src" href="https://github.com/petekaik/rainer-devloop/blob/main/devloop/test_devloop.py">Source</a></dd></div>
         <div style="--i:4"><dt>Status</dt><dd>Halted since 9 November 2026 <span class="chip">Not running</span></dd></div>
@@ -203,23 +203,23 @@ footer a { color: var(--ink); }
 
   <section id="log" aria-labelledby="log-h">
     <h2 id="log-h">Nineteen runs, ten merges, one rollback</h2>
-    <p class="lede">Every run between 7 and 9 November 2026, from the loop's local run log. The log is not published, so each figure is cited by pull request number from the private repository.</p>
+    <p class="lede">Every run between 7 and 9 November 2026, from the loop's local run log. The log is not published, so these figures are marked as such; pull requests are cited by number because their repository is private.</p>
 
     <aside class="board" aria-label="Run log">
       <div class="board-h"><span>Run log</span><span>19 runs · UTC</span></div>
       <dl>
-        <div style="--i:0"><dt>Shipped</dt><dd><b>9</b> merged, deployed and verified <span class="src">Private repo, cited by number</span></dd></div>
-        <div style="--i:1"><dt>Rollback</dt><dd><b>1</b> merged, failed verification and was rolled back <span class="src">Private repo, cited by number</span></dd></div>
-        <div style="--i:2"><dt>Handed over</dt><dd><b>5</b> passed to the owner <span class="src">Private repo, cited by number</span></dd></div>
-        <div style="--i:3"><dt>Failed checks</dt><dd><b>2</b> <span class="src">Private repo, cited by number</span></dd></div>
-        <div style="--i:4"><dt>Forbidden path</dt><dd><b>1</b> diff touched a protected path and was rejected <span class="src">Private repo, cited by number</span></dd></div>
-        <div style="--i:5"><dt>Push failure</dt><dd><b>1</b> <span class="src">Private repo, cited by number</span></dd></div>
+        <div style="--i:0"><dt>Shipped</dt><dd><b>9</b> merged, deployed and verified <span class="src">Local run log, not published</span></dd></div>
+        <div style="--i:1"><dt>Rollback</dt><dd><b>1</b> merged, failed verification and was rolled back <span class="src">Private repo PR #36, cited by number</span></dd></div>
+        <div style="--i:2"><dt>Handed over</dt><dd><b>5</b> passed to the owner <span class="src">Local run log, not published</span></dd></div>
+        <div style="--i:3"><dt>Failed checks</dt><dd><b>2</b> <span class="src">Local run log, not published</span></dd></div>
+        <div style="--i:4"><dt>Forbidden path</dt><dd><b>1</b> diff touched a protected path and was rejected <span class="src">Local run log, not published</span></dd></div>
+        <div style="--i:5"><dt>Push failure</dt><dd><b>1</b> <span class="src">Local run log, not published</span></dd></div>
       </dl>
     </aside>
 
     <p class="flow">The loop merged <strong>10</strong> issue-fix pull requests and <strong>9</strong> stayed. Those were PRs #35, #38, #39, #40 and #42 to #47.</p>
     <p class="flow">The one that did not stay was reverted by the loop itself: PR #36 reverted #35. The fix was fine. The loop's own production check used the wrong Python. It was fixed by hand in #37, and the same issue was re-shipped as #39. The loop itself was written in PR #32 with Claude Code. Its bugs were fixed outside the loop, in #33, #34 and #37.</p>
-    <p class="flow">Of the nine deployed fixes, <strong>8</strong> came from deepseek-v4.1-flash via Ollama and <strong>1</strong> from Claude, as a forced escalation test. <span class="mono">Private repo, cited by number</span></p>
+    <p class="flow">Of the nine deployed fixes, <strong>8</strong> came from deepseek-v4.1-flash via Ollama and <strong>1</strong> from Claude, as a forced escalation test. <span class="mono">Local run log, not published</span></p>
   </section>
 
   <section id="status" aria-labelledby="status-h">
