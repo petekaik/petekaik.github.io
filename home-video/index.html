@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Home video, measured first · Petteri Kaikkonen</title>
-<meta name="description" content="Five repositories, one home video pipeline: DVB recording on a NAS, batch transcoding on two ARM boards, Jellyfin playback, cameras on the TV and monitoring over the fleet. Each design choice came from a benchmark.">
+<meta name="description" content="Five repositories, one home video pipeline: DVB recording on a NAS, batch transcoding on two ARM boards, Jellyfin playback, cameras on the TV and monitoring over the fleet. The main design choices came from measurements.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1522" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Home video, measured first">
-<meta property="og:description" content="Five repositories, one pipeline. Hardware encode at 1.83× realtime, a kernel driver crash, and a fleet architecture chosen from benchmarks.">
+<meta property="og:description" content="Five repositories, one pipeline. Hardware encode at 1.83× realtime, a kernel driver crash, and a fleet design chosen from benchmarks.">
 <meta property="og:url" content="https://gitpages.morgeweb.com/home-video/">
 <link rel="canonical" href="https://gitpages.morgeweb.com/home-video/">
 <link rel="icon" href="../favicon.ico">
@@ -154,7 +154,7 @@ footer a { color: var(--ink); }
     <div class="topbar mono"><span><b>Case story</b> · Home video pipeline</span><span><a href="../">petekaik · portfolio</a></span></div>
     <div>
       <h1>Measured,<br><em>then built</em></h1>
-      <p class="intro">A home video pipeline: DVB broadcast recorded on a NAS, transcoded in batch on two small ARM boards, served by Jellyfin, with live cameras on the TV and a monitor over the fleet. Five public repositories — and every design choice below came out of a benchmark.</p>
+      <p class="intro">A home video pipeline: DVB broadcast recorded on a NAS, transcoded in batch on two small ARM boards, served by Jellyfin, with live cameras on the TV and a monitor over the fleet. Five public repositories — and the numbers behind what was built, and what was not.</p>
       <nav class="cta" aria-label="Page sections">
         <a href="#measurements">Skip to the numbers</a>
         <a href="../">Portfolio</a>
@@ -167,7 +167,7 @@ footer a { color: var(--ink); }
         <div style="--i:0"><dt>Encode</dt><dd><b>1.83×</b> hardware vs <b>0.43×</b> software, 1080p on the NAS</dd></div>
         <div style="--i:1"><dt>Decode</dt><dd><b>7.1×</b> hardware vs <b>4.7×</b> software, 1080i recording</dd></div>
         <div style="--i:2"><dt>Full path</dt><dd>Hardware pipeline crashed the driver on run one <span class="chip">Not enabled</span></dd></div>
-        <div style="--i:3"><dt>Fleet</dt><dd>Live transcode <b>0.30×</b> vs direct play <b>1.36×</b> → batch won</dd></div>
+        <div style="--i:3"><dt>Fleet</dt><dd>Live transcode <b>0.30×</b> vs video copy <b>1.36×</b> → transcode in batch</dd></div>
       </dl>
     </aside>
   </header>
@@ -184,38 +184,38 @@ footer a { color: var(--ink); }
           <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
         </defs>
         <g>
-          <rect class="bx" x="8" y="8" width="228" height="64" rx="3"/>
+          <rect class="bx" x="8" y="8" width="240" height="64" rx="3"/>
           <text class="pt" x="20" y="33">DVB-T/T2 tuner</text>
           <text class="ps" x="20" y="51">Hauppauge WinTV-dualHD stick</text>
-          <path class="ln" d="M122 74 V96" marker-end="url(#arr)"/>
+          <path class="ln" d="M128 74 V96" marker-end="url(#arr)"/>
 
-          <rect class="bx" x="8" y="102" width="228" height="64" rx="3"/>
+          <rect class="bx" x="8" y="102" width="240" height="64" rx="3"/>
           <text class="pt" x="20" y="127">qnap-driver-builder</text>
-          <text class="ps" x="20" y="145">DVB kernel modules the QTS kernel omits</text>
-          <path class="ln" d="M122 168 V190" marker-end="url(#arr)"/>
+          <text class="ps" x="20" y="145">DVB modules the QTS kernel omits</text>
+          <path class="ln" d="M128 168 V190" marker-end="url(#arr)"/>
 
-          <rect class="bx" x="8" y="196" width="228" height="64" rx="3"/>
+          <rect class="bx" x="8" y="196" width="240" height="64" rx="3"/>
           <text class="pt" x="20" y="221">qnap-pvr</text>
           <text class="ps" x="20" y="239">TVheadend records on the NAS</text>
           <text class="ps" x="20" y="253">Jellyfin serves the library</text>
-          <path class="ln" d="M122 262 V284" marker-end="url(#arr)"/>
+          <path class="ln" d="M128 262 V284" marker-end="url(#arr)"/>
 
-          <rect class="bx" x="8" y="290" width="228" height="64" rx="3"/>
+          <rect class="bx" x="8" y="290" width="240" height="64" rx="3"/>
           <text class="pt" x="20" y="315">pvr-cubox-fleet</text>
           <text class="ps" x="20" y="333">2× netbooted CuBox nodes</text>
-          <text class="ps" x="20" y="347">batch deinterlace on i.MX6</text>
-          <path class="ln" d="M122 356 V378" marker-end="url(#arr)"/>
+          <text class="ps" x="20" y="347">batch transcode, i.MX6 encoder</text>
+          <path class="ln" d="M128 356 V378" marker-end="url(#arr)"/>
 
-          <rect class="bx" x="8" y="384" width="228" height="64" rx="3"/>
+          <rect class="bx" x="8" y="384" width="240" height="64" rx="3"/>
           <text class="pt" x="20" y="409">Watch</text>
-          <text class="ps" x="20" y="427">library via Jellyfin, cameras via</text>
+          <text class="ps" x="20" y="427">Jellyfin library, cameras via</text>
           <text class="ps" x="20" y="441">webos-webcam-viewer on the TV</text>
 
-          <path class="ln dash" d="M236 322 H254"/>
-          <rect class="bx watch" x="256" y="290" width="96" height="64" rx="3"/>
-          <text class="pt" x="268" y="315">sentinel</text>
-          <text class="ps" x="268" y="333">fleet monitor,</text>
-          <text class="ps" x="268" y="347">UNKNOWN counts</text>
+          <path class="ln dash" d="M248 322 H262"/>
+          <rect class="bx watch" x="262" y="290" width="90" height="64" rx="3"/>
+          <text class="pt" x="270" y="315">sentinel</text>
+          <text class="ps" x="270" y="333">fleet</text>
+          <text class="ps" x="270" y="347">monitoring</text>
         </g>
       </svg>
       <figcaption class="fig-note">Signal flows top to bottom. The dashed line is monitoring, not video.</figcaption>
@@ -225,9 +225,9 @@ footer a { color: var(--ink); }
       <li id="p1"><div class="step"><b>P1</b><span>Prerequisite</span></div><h3><a href="https://github.com/petekaik/qnap-driver-builder">qnap-driver-builder</a></h3>
         <p>Recording starts below the operating system: the vendor kernel ships without DVB support. This builds the DVB kernel modules QNAP's stock QTS kernel omits, so a Hauppauge WinTV-dualHD DVB-T/T2 stick works on the NAS at all.</p></li>
       <li id="p2"><div class="step"><b>P2</b><span>Record</span></div><h3><a href="https://github.com/petekaik/qnap-pvr">qnap-pvr</a></h3>
-        <p>Containerised TVheadend as the DVB recording backend, Alpine Linux for batch transcoding and Jellyfin for the viewing side. How much of that work the NAS hardware should do was settled by measurement — see <a href="#measurements">the numbers</a>.</p></li>
+        <p>Containerised TVheadend as the DVB recording backend, containers for batch transcoding and Jellyfin for the viewing side. Whether the NAS graphics hardware can take over transcoding is still open — see <a href="#measurements">the numbers</a>.</p></li>
       <li id="p3"><div class="step"><b>P3</b><span>Transcode</span></div><h3><a href="https://github.com/petekaik/pvr-cubox-fleet">pvr-cubox-fleet</a></h3>
-        <p>Two network-booted CuBox nodes batch-deinterlace the recording library on the i.MX6 hardware encoder — a design chosen from measurements — so Jellyfin can direct-play it forever after.</p></li>
+        <p>Two network-booted CuBox nodes batch-process the recording library: deinterlacing on the CPU, H.264 encoding on the i.MX6 hardware — a design chosen from measurements — so Jellyfin can direct-play the results.</p></li>
       <li id="p4"><div class="step"><b>P4</b><span>Watch</span></div><h3><a href="https://github.com/petekaik/webos-webcam-viewer">webos-webcam-viewer</a></h3>
         <p>The TV end of the system: live IP cameras on an LG TV, driven entirely by the remote. Plain ES5 because webOS 4 ships Chromium 53; motion alerts arrive from one HTTP request.</p></li>
       <li id="p5"><div class="step"><b>P5</b><span>Monitor</span></div><h3><a href="https://github.com/petekaik/sentinel">sentinel</a></h3>
@@ -237,7 +237,7 @@ footer a { color: var(--ink); }
 
   <section id="measurements" aria-labelledby="m-h">
     <h2 id="m-h">The numbers that shaped it</h2>
-    <p class="lede">Four measurements, four decisions. Speeds are throughput in multiples of realtime; where quality was not compared, it says so.</p>
+    <p class="lede">What was measured, and what it changed. Speeds are throughput in multiples of realtime; where quality was not compared, it says so.</p>
 
     <aside class="board" aria-label="Benchmark log">
       <div class="board-h"><span>Benchmark log</span><span>Throughput · × realtime</span></div>
@@ -249,21 +249,21 @@ footer a { color: var(--ink); }
       </dl>
     </aside>
 
-    <p class="flow" style="margin-top:1.75rem">Individually, the NAS hardware won every leg: encoding at <strong>1.83× realtime against 0.43×</strong> for the software preset, decoding at <strong>7.1× against 4.7×</strong>. Assembled into one pipeline, it crashed the kernel's graphics driver on the very first run. The full hardware path was not enabled. The tuning done for the camera work had never exercised that path, so rather than assume it was safe, it was left untested there.</p>
-    <p class="flow">The two ARM boards answered the same question from their own benchmarks, with a cleaner outcome: transcoding live could not keep pace with playback (<strong>0.30× realtime</strong>), while already-processed files direct-played at <strong>1.36×</strong>. So the fleet transcodes in batch, off the playback path, and every client simply plays.</p>
-    <p class="flow">That is the point of measuring first: it picked the fleet's architecture, and it stopped a faster-looking option that failed in one run. A benchmark that kills a bad choice early is worth as much as one that picks a good one.</p>
+    <p class="flow">On the NAS, the hardware path was faster where it was measured: encoding at <strong>1.83× realtime against 0.43×</strong> for the software preset on one sample, and decoding a recording at <strong>7.1× against 4.7×</strong>. The first run of decode, deinterlace and encode together crashed the kernel's graphics driver. It ran once and was not retried on a machine that runs other services, so the path is not enabled. The earlier camera work had listed this hardware route but never tested it.</p>
+    <p class="flow">The ARM boards had their own measurement. Live transcoding could not keep pace with playback (<strong>0.30× realtime</strong>, most of it software deinterlacing), while copying the video and converting only the audio ran at <strong>1.36×</strong>. So the fleet does the heavy transcode once, in batch, and later viewing needs no video transcode.</p>
+    <p class="flow">That is the point of measuring first: it set the fleet's design, and it kept a faster-looking option out of production.</p>
   </section>
 
   <section aria-labelledby="how">
     <h2 id="how">Who did what</h2>
     <p class="lede">Built with AI agents as co-developer; decided by a human.</p>
-    <p class="flow">AI agents wrote much of the code across the five repositories: the kernel-module builds, the transcode plumbing, the TV app, the monitor. A human set the architecture, reviewed every change and decided what shipped — the same division of labour as on the <a href="../#how">main page</a>.</p>
-    <p class="flow">The clearest decision on this page is a "no": the full hardware pipeline on the NAS measured fast in pieces, crashed as a whole, and was never enabled. Measurement picked the fleet's design; measurement also rejected a tempting shortcut.</p>
+    <p class="flow">AI agents wrote much of the code across the five repositories: the kernel-module builds, the transcode plumbing, the TV app, the monitor. A human set the direction and decided what shipped — the same division of labour as on the <a href="../#how">main page</a>.</p>
+    <p class="flow">The plainest decision on this page is a "not yet": the NAS hardware measured faster in pieces, crashed when assembled, and stays off.</p>
   </section>
 </main>
 <footer>
   <span>Petteri Kaikkonen · <a href="../">Portfolio</a> · <a href="https://www.linkedin.com/in/petterikaikkonen/">LinkedIn</a> · <a href="https://github.com/petekaik">GitHub</a></span>
-  <span>Every claim on this page is on the portfolio or in the linked repositories</span>
+  <span>Measurements from a home setup; single runs unless noted</span>
 </footer>
 </body>
 </html>
