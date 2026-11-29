@@ -154,7 +154,7 @@ footer a { color: var(--ink); }
     <div class="topbar mono"><span><b>Case story</b> · Home video pipeline</span><span><a href="../">petekaik · portfolio</a></span></div>
     <div>
       <h1>Measured,<br><em>then built</em></h1>
-      <p class="intro">A home video pipeline: DVB broadcast recorded on a NAS, transcoded in batch on two small ARM boards, served by Jellyfin, with live cameras on the TV and a monitor over the fleet. Five public repositories — and the numbers behind what was built, and what was not.</p>
+      <p class="intro">A home video pipeline: DVB broadcast recorded on a NAS, transcoded in batch on two small ARM boards, served by Jellyfin, with live cameras on the TV and a monitor over the fleet. Five public repositories and one spin-off for an older Samsung TV — and the numbers behind what was built, and what was not.</p>
       <nav class="cta" aria-label="Page sections">
         <a href="#measurements">Skip to the numbers</a>
         <a href="../">Portfolio</a>
@@ -235,6 +235,15 @@ footer a { color: var(--ink); }
     </ol>
   </section>
 
+  <section id="spinoff" aria-labelledby="s-h">
+    <h2 id="s-h">Spin-off: an old Samsung TV</h2>
+    <p class="lede">A Jellyfin client for a 2014 Samsung 4K TV, adapted from the community <a href="https://github.com/oherau/jellyfin-samsung-orsay-os">jellyfin-samsung-orsay-os</a> app (version 2.2.6) to work with a current server.</p>
+    <p class="flow">The TV runs Samsung's pre-Tizen platform on a 2014 browser engine, and its firmware stayed closed. The app is installed through the TV's own developer sync from a small app server on a laptop.</p>
+    <p class="flow">Changes to the community client: it calls the paths and sends the sign-in token the way Jellyfin 12 expects, it tries the home server first, and it offers Quick Connect, so signing in takes a short code instead of typing a password with the remote.</p>
+    <p class="flow">On the TV, sign-in worked and the interface was usable but laggy. Playing a recording was not: the client compared a list of container names to a single name, concluded it could not play the file, and asked the NAS to transcode it in software, at about <strong>2.5 frames per second where 25 were needed</strong>. The fix makes it request direct play instead.</p>
+    <p class="flow"><strong>Status:</strong> the playback fix has not been confirmed on the TV. An added build step that lets TV apps be written in modern JavaScript produces ES5 output, but that has not run on the TV either.</p>
+  </section>
+
   <section id="measurements" aria-labelledby="m-h">
     <h2 id="m-h">The numbers that shaped it</h2>
     <p class="lede">What was measured, and what it changed. Speeds are throughput in multiples of realtime; where quality was not compared, it says so.</p>
@@ -242,10 +251,11 @@ footer a { color: var(--ink); }
     <aside class="board" aria-label="Benchmark log">
       <div class="board-h"><span>Benchmark log</span><span>Throughput · × realtime</span></div>
       <dl>
+        <div style="--i:0"><dt>13 Nov 2026</dt><dd>TV playback of a recording: software transcode on the NAS at about <b>2.5</b> of the <b>25</b> frames per second needed</dd></div>
         <div style="--i:0"><dt>13 Nov 2026</dt><dd>Encode, 1080p sample, NAS Celeron J1900: hardware H.264 <b>1.83×</b> vs libx264 veryfast <b>0.43×</b>. Throughput only — picture quality was not compared</dd></div>
         <div style="--i:1"><dt>27 Nov 2026</dt><dd>Decode, 1080i recording, 30 s clip: software <b>4.7×</b> vs hardware <b>7.1×</b></dd></div>
         <div style="--i:2"><dt>27 Nov 2026</dt><dd>Full hardware pipeline — decode, deinterlace and encode together: crashed the kernel graphics driver on its first run <span class="chip">Not enabled</span></dd></div>
-        <div style="--i:3"><dt>Fleet</dt><dd>Live transcode <b>0.30×</b> vs direct play <b>1.36×</b> → transcode in batch, direct play for everything after</dd></div>
+        <div style="--i:3"><dt>Fleet</dt><dd>Live transcode <b>0.30×</b> vs video copy <b>1.36×</b> → transcode in batch, direct play for everything after</dd></div>
       </dl>
     </aside>
 
@@ -257,7 +267,7 @@ footer a { color: var(--ink); }
   <section aria-labelledby="how">
     <h2 id="how">Who did what</h2>
     <p class="lede">Built with AI agents as co-developer; decided by a human.</p>
-    <p class="flow">AI agents wrote much of the code across the five repositories: the kernel-module builds, the transcode plumbing, the TV app, the monitor. A human set the direction and decided what shipped — the same division of labour as on the <a href="../#how">main page</a>.</p>
+    <p class="flow">AI agents wrote much of the code across these projects: the kernel-module builds, the transcode plumbing, the TV apps, the monitor. A human set the direction, tested on the TV and decided what shipped — the same division of labour as on the <a href="../#how">main page</a>.</p>
     <p class="flow">The plainest decision on this page is a "not yet": the NAS hardware measured faster in pieces, crashed when assembled, and stays off.</p>
   </section>
 </main>
