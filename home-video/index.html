@@ -237,7 +237,7 @@ footer a { color: var(--ink); }
 
   <section id="spinoff" aria-labelledby="s-h">
     <h2 id="s-h">Spin-off: an old Samsung TV</h2>
-    <p class="lede">A Jellyfin client for a 2014 Samsung 4K TV, adapted from the community <a href="https://github.com/oherau/jellyfin-samsung-orsay-os">jellyfin-samsung-orsay-os</a> app (version 2.2.6) to work with a current server.</p>
+    <p class="lede">A Jellyfin client for a 2014 Samsung 4K TV, adapted from the community <a href="https://github.com/oherau/jellyfin-samsung-orsay-os">jellyfin-samsung-orsay-os</a> app (version 2.2.6) to work with a current server. Code: <a href="https://github.com/petekaik/jellyfin-orsay-tv">jellyfin-orsay-tv</a>.</p>
     <p class="flow">The TV runs Samsung's pre-Tizen platform on a 2014 browser engine, and its firmware stayed closed. The app is installed through the TV's own developer sync from a small app server on a laptop.</p>
     <p class="flow">Changes to the community client: it calls the paths and sends the sign-in token the way Jellyfin 12 expects, it tries the home server first, and it offers Quick Connect, so signing in takes a short code instead of typing a password with the remote.</p>
     <p class="flow">On the TV, sign-in worked and the interface was usable but laggy. Playing a recording was not: the client compared a list of container names to a single name, concluded it could not play the file, and asked the NAS to transcode it in software, at about <strong>2.5 frames per second where 25 were needed</strong>. The fix makes it request direct play instead.</p>
