@@ -1,0 +1,18 @@
+# Reusable: the checks every portfolio repo must pass before Career Builder reviews and merges.
+# Call it from a repo with:
+#   jobs: { checks: { uses: petekaik/petekaik.github.io/.github/workflows/portfolio-checks.yml@master } }
+name: Portfolio checks
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: repo }
+      - uses: actions/checkout@v4
+        with: { repository: petekaik/petekaik.github.io, path: portfolio, sparse-checkout: .github/scripts }
+      - run: python3 portfolio/.github/scripts/check_links.py --repo
+        env: { CHECK_ROOT: repo }
