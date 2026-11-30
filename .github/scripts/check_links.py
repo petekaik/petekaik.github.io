@@ -84,7 +84,10 @@ def check(url, page):
 
 def pages():
     out = subprocess.run(["git", "ls-files", "*.html"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    return [ROOT / f for f in out.split() if not f.startswith("drafts/")]
+    files = [f for f in out.split() if not f.startswith("drafts/")]
+    if SITE_BASE:
+        files = [f for f in files if f == "index.html"]  # another repo: Pages serves its landing page; app HTML is served elsewhere
+    return [ROOT / f for f in files]
 
 
 def featured():
