@@ -232,13 +232,13 @@ footer a { color: var(--ink); }
     <h2 id="scale-h">What the loop maintains</h2>
     <p class="lede">The jobs it watches are a real system, not a test fixture.</p>
     <p class="flow"><strong>28</strong> scheduled jobs are documented in <a href="https://github.com/petekaik/rainer-devloop/blob/main/docs/jobs.md">docs/jobs.md</a>. <strong>19</strong> modules, 7 core and 12 optional, are documented in <a href="https://github.com/petekaik/rainer-devloop/blob/main/docs/modules.md">docs/modules.md</a>. The public repository holds <strong>85</strong> tests in <a href="https://github.com/petekaik/rainer-devloop/blob/main/devloop/test_devloop.py">devloop/test_devloop.py</a>, run in <a href="https://github.com/petekaik/rainer-devloop/actions/runs/46216081684">public CI</a>.</p>
-    <p class="flow">The public repository is <a href="https://github.com/petekaik/rainer-devloop">github.com/petekaik/rainer-devloop</a>, MIT licensed and one commit. The project it maintains is private, which is why the run figures above carry numbers rather than links.</p>
+    <p class="flow">The public repository is <a href="https://github.com/petekaik/rainer-devloop">github.com/petekaik/rainer-devloop</a>, MIT licensed. The project it maintains is private, which is why the run figures above carry numbers rather than links.</p>
   </section>
 
   <section aria-labelledby="how">
     <h2 id="how">Who did what</h2>
     <p class="lede">Agents wrote the loop and the fixes; a person set the limits.</p>
-    <p class="flow">AI agents wrote the loop and the fixes. Petteri set the limits: what the agent may never touch, the stop rule and the gates. He reviewed the loop's code, and he decides when the halt is cleared.</p>
+    <p class="flow">Petteri set the goal and the limits: where the loop runs, what the agent may never touch, the model order and the stop rule, and decides when the halt is cleared. Claude Code, directed by Petteri, wrote the loop itself. The loop's agent wrote the issue fixes. Plain code did every push, merge, deploy, check and rollback.</p>
     <p class="flow">The point is not that an agent can write a fix. It is that plain code decides whether the fix ships, and that the same plain code can stop the whole thing.</p>
   </section>
 </main>
