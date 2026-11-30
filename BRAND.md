@@ -121,6 +121,18 @@ platform renewal run with agile methods. Additional role: Cutover Lead.
 | You | Curate `FEATURED` blurbs and `LIVE` links in `.github/scripts/sync_projects.py`; edit the Career section in `index.html` | When a project or role is worth showing |
 | Weekly AI routine (optional) | Reviews the last week's repo activity, proposes blurb updates as a PR and drafts one LinkedIn post following this file | Weekly, once you approve setting it up |
 
+
+### Pull requests: review and merge
+
+Every repo shown under *Selected work* follows one flow (agreed 30 Nov 2026):
+
+1. The project session opens the PR and messages Career Builder (the session in this repo) a fact sheet: what changed, each figure with a pinned SHA and file line range, and what is not measured.
+2. The **Portfolio checks** workflow must pass: README shape, no em dashes, links resolve, no secrets, home network addresses or email addresses in tracked text.
+3. Career Builder reviews: each figure against its cited line, each claim against this file, caveats present, nothing private, and the portfolio and LinkedIn copy still agree. The review is posted as a PR comment with the checklist, so every merge has a written review behind it.
+4. Career Builder merges if the review passes, and sends it back with the reasons if not. Project sessions do not merge their own PRs.
+5. After the merge, Career Builder updates the portfolio pages and copy that depend on it.
+
+
 ### Release-to-post checklist
 
 1. Repo has a one-sentence description and a README that opens with what it does and why.

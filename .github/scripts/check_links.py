@@ -4,8 +4,12 @@
 Checks every href/src in tracked *.html outside drafts/. Relative links and links to this
 site must exist as files in the repo, or else answer 200 over the network (other repos'
 project pages share the domain). External links must answer below 400.
-Stdlib only. Run:  python3 .github/scripts/check_links.py [--selftest]
+--featured: every Selected work repo has a presentable README and its own landing page.
+--repo: README shape, no em dashes in index.html, and no home network address, email address
+or secret in tracked text (use 192.0.2.x / example.com; mark a deliberate line with check-allow).
+CHECK_ROOT=<dir> checks another repo. Stdlib only. Run:  python3 .github/scripts/check_links.py [--selftest]
 """
+import os
 import pathlib
 import re
 import subprocess
@@ -15,7 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(os.environ.get("CHECK_ROOT") or pathlib.Path(__file__).resolve().parents[2]).resolve()
 CNAME = (ROOT / "CNAME").read_text().strip() if (ROOT / "CNAME").exists() else ""
 LINK = re.compile(r'(?:href|src)="([^"]+)"')
 SKIP = ("mailto:", "tel:", "javascript:", "data:", "#", "https://www.linkedin.com/")  # LinkedIn answers bots with 429/999; profile URL is checked by hand
@@ -108,6 +112,39 @@ def readme_problems(text):
     return out
 
 
+PRIVATE = [
+    (re.compile(r"\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b"), "home network address"),
+    (re.compile(r"\b(?!git@|noreply@)[A-Za-z0-9._%+-]+@(?!example\.|users\.noreply\.)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|fi|io|dev|me|co|eu|info)\b"), "email address"),
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:ghp|gho|github_pat)_[A-Za-z0-9_]{20,}|\bsk-[A-Za-z0-9-]{20,}|\bAIza[0-9A-Za-z_-]{35}"), "secret"),
+]
+TEXT = (".md", ".html", ".txt", ".yml", ".yaml", ".json", ".toml", ".py", ".js", ".sh", ".css", ".cfg", ".ini", ".env")
+
+
+def repo_problems():
+    """Checks for a portfolio repo: README shape, no em dashes on its pages, nothing private in tracked text."""
+    out = []
+    readme = ROOT / "README.md"
+    out += [f"README.md: {p}" for p in readme_problems(readme.read_text() if readme.exists() else "")]
+    files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    for f in files:
+        path = ROOT / f
+        if f.startswith("drafts/") or not f.endswith(TEXT) or not path.is_file():
+            continue
+        text = path.read_text(errors="ignore")
+        if any(len(l) > 5000 for l in text.splitlines()):
+            continue  # minified build output: browser keys ship there by design
+        if f == "index.html" and "\u2014" in text:
+            out.append(f"{f}: {text.count(chr(0x2014))} em dashes")
+        for n, line in enumerate(text.splitlines(), 1):
+            for rx, what in PRIVATE:
+                m = rx.search(line)
+                if m and what == "secret" and "abcdefghij" in m.group(0):
+                    continue  # obvious test fixture
+                if m and not line.lstrip().startswith(("#!", "<!--")) and "check-allow" not in line:
+                    out.append(f"{f}:{n}: {what} ({m.group(0)[:24]})")
+    return out
+
+
 def main():
     seen, bad = {}, []
     for page in pages():
@@ -118,6 +155,8 @@ def main():
             if seen[key]:
                 bad.append(f"{page.relative_to(ROOT)}: {url} -> {seen[key]}")
     print(f"{len(seen)} links checked")
+    if "--repo" in sys.argv:
+        bad += [f"repo {b}" for b in repo_problems()]
     if "--featured" in sys.argv:
         bad += [f"featured {b}" for b in featured()]
     for b in bad:
@@ -136,6 +175,9 @@ def selftest():
     assert check("https://fonts.gstatic.com", idx) is None
     assert readme_problems("# T\n" + "x\n" * 20) == []
     assert len(readme_problems("## How\n" + "x\n" * 3 + "a \u2014 b")) == 3
+    assert PRIVATE[0][0].search("cam at 192.168.1.131") and not PRIVATE[0][0].search("doc 192.0.2.11")  # check-allow secretscan:ignore
+    assert PRIVATE[1][0].search("mail me@gmail.com") and not PRIVATE[1][0].search("x@users.noreply.github.com")  # check-allow secretscan:ignore
+    assert PRIVATE[2][0].search("ghp_" + "a" * 30)
     print("selftest ok")
 
 
