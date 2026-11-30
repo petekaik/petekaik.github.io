@@ -49,12 +49,22 @@ def site_base():
     return f"https://{cname.read_text().strip()}" if cname.exists() else f"https://{SELF}"
 
 
-def live_url(r, base):
+def answers(url):
+    """True if the URL serves a page. Pages being on does not mean there is a page at the root."""
+    req = urllib.request.Request(url, headers={"User-Agent": "portfolio-sync"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status < 400
+    except Exception as e:
+        print(f"no Live link, {url} does not answer: {e}", file=sys.stderr)
+        return False
+
+
+def live_url(r, base, check=answers):
     if r["name"] in LIVE:
-        return base + LIVE[r["name"]]
-    if r.get("homepage"):
-        return r["homepage"]
-    return f"{base}/{r['name']}/" if r.get("has_pages") else None
+        return base + LIVE[r["name"]]  # served from this repo; check_links.py covers it
+    url = r.get("homepage") or (f"{base}/{r['name']}/" if r.get("has_pages") else None)
+    return url if url and check(url) else None
 
 
 def esc(s):
@@ -143,6 +153,8 @@ def selftest():
     assert 'id="sentinel"' in p["featured"] and "forked" not in str(p)
     assert "&lt;x&gt;" in p["index"] and "Archive: 1 " in p["index"]
     assert p["timeline"].count("<li>") == 9  # 2018..2026
+    assert live_url(fake[1], "https://x.test", lambda u: True) == "https://x.test/old/"
+    assert live_url(fake[1], "https://x.test", lambda u: False) is None
     assert splice("a<!-- sync:count -->9<!-- /sync:count -->b", {"count": "2"}) == "a<!-- sync:count -->2<!-- /sync:count -->b"
     print("selftest ok")
 
