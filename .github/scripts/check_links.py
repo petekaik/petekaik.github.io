@@ -129,7 +129,7 @@ def readme_problems(text):
 
 
 PRIVATE = [
-    (re.compile(r"\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b"), "home network address"),
+    (re.compile(r"\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b|\bf[cd][0-9a-f]{2}:[0-9a-f]{1,4}:[0-9a-f:]*", re.I), "home network address"),
     (re.compile(r"\b(?!git@|noreply@)[A-Za-z0-9._%+-]+@(?!example\.|users\.noreply\.)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|fi|io|dev|me|co|eu|info)\b"), "email address"),
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:ghp|gho|github_pat)_[A-Za-z0-9_]{20,}|\bsk-[A-Za-z0-9-]{20,}|\bAIza[0-9A-Za-z_-]{35}"), "secret"),
 ]
@@ -192,6 +192,7 @@ def selftest():
     assert readme_problems("# T\n" + "x\n" * 20) == []
     assert len(readme_problems("## How\n" + "x\n" * 3 + "a \u2014 b")) == 3
     assert PRIVATE[0][0].search("cam at 192.168.1.131") and not PRIVATE[0][0].search("doc 192.0.2.11")  # check-allow secretscan:ignore
+    assert PRIVATE[0][0].search("prefix fd12:3456:789a::/64") and not PRIVATE[0][0].search("doc 2001:db8::1")  # check-allow secretscan:ignore
     assert PRIVATE[1][0].search("mail me@gmail.com") and not PRIVATE[1][0].search("x@users.noreply.github.com")  # check-allow secretscan:ignore
     assert PRIVATE[2][0].search("ghp_" + "a" * 30)
     assert GH_FILE.match("https://github.com/o/r/blob/abc/docs/x.md?plain=1#L3").groups() == ("o", "r", "abc", "docs/x.md")
