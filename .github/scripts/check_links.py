@@ -21,6 +21,7 @@ import urllib.request
 
 ROOT = pathlib.Path(os.environ.get("CHECK_ROOT") or pathlib.Path(__file__).resolve().parents[2]).resolve()
 CNAME = (ROOT / "CNAME").read_text().strip() if (ROOT / "CNAME").exists() else ""
+SITE_BASE = os.environ.get("SITE_BASE", "")  # e.g. https://gitpages.morgeweb.com/<repo>/ when checking another repo
 LINK = re.compile(r'(?:href|src)="([^"]+)"')
 SKIP = ("mailto:", "tel:", "javascript:", "data:", "#", "https://www.linkedin.com/")  # LinkedIn answers bots with 429/999; profile URL is checked by hand
 
@@ -35,9 +36,18 @@ def local_target(page, url):
     return p / "index.html" if p.is_dir() or path.endswith("/") else p
 
 
+GH_FILE = re.compile(r"https://github\.com/([^/]+)/([^/]+)/(?:blob|tree)/([^/?#]+)/?([^?#]*)")
+
+
 def status(url):
+    if (m := GH_FILE.match(url)) and os.environ.get("GITHUB_TOKEN"):
+        # GitHub's HTML pages answer bursts with 503; the API is authenticated and steady
+        owner, repo, ref, path = m.groups()
+        url = f"https://api.github.com/repos/{owner}/{repo}/contents/{path}?ref={ref}"
     for attempt in range(3):
         req = urllib.request.Request(url, headers={"User-Agent": "portfolio-linkcheck"})
+        if url.startswith("https://api.github.com/"):
+            req.add_header("Authorization", f"Bearer {os.environ['GITHUB_TOKEN']}")
         try:
             with urllib.request.urlopen(req, timeout=20) as r:
                 return r.status
@@ -64,7 +74,10 @@ def check(url, page):
     if target is not None and target.exists():
         return None
     if target is not None and not url.startswith("http"):
-        return "missing file"  # relative link to a file that is not in the repo
+        if not SITE_BASE:
+            return "missing file"  # relative link to a file that is not in the repo
+        # another repo's Pages site: ../ and /x resolve against the shared domain, so ask it
+        url = urllib.parse.urljoin(SITE_BASE + page.relative_to(ROOT).as_posix(), url)
     s = status(url if url.startswith("http") else f"https://{CNAME}{url}")
     return None if isinstance(s, int) and s < 400 else f"HTTP {s}"
 
@@ -178,6 +191,7 @@ def selftest():
     assert PRIVATE[0][0].search("cam at 192.168.1.131") and not PRIVATE[0][0].search("doc 192.0.2.11")  # check-allow secretscan:ignore
     assert PRIVATE[1][0].search("mail me@gmail.com") and not PRIVATE[1][0].search("x@users.noreply.github.com")  # check-allow secretscan:ignore
     assert PRIVATE[2][0].search("ghp_" + "a" * 30)
+    assert GH_FILE.match("https://github.com/o/r/blob/abc/docs/x.md?plain=1#L3").groups() == ("o", "r", "abc", "docs/x.md")
     print("selftest ok")
 
 
