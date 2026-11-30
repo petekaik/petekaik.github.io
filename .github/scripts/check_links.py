@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Fail if any link or asset on the published pages is broken.
+
+Checks every href/src in tracked *.html outside drafts/. Relative links and links to this
+site must exist as files in the repo, or else answer 200 over the network (other repos'
+project pages share the domain). External links must answer below 400.
+Stdlib only. Run:  python3 .github/scripts/check_links.py [--selftest]
+"""
+import pathlib
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+CNAME = (ROOT / "CNAME").read_text().strip() if (ROOT / "CNAME").exists() else ""
+LINK = re.compile(r'(?:href|src)="([^"]+)"')
+SKIP = ("mailto:", "tel:", "javascript:", "data:", "#")
+
+
+def local_target(page, url):
+    """Repo path a link points to, or None if it is not on this site."""
+    u = urllib.parse.urlsplit(url)
+    if u.scheme and u.netloc != CNAME:
+        return None
+    path = u.path if u.scheme or url.startswith("/") else (page.parent / u.path).relative_to(ROOT).as_posix()
+    p = ROOT / urllib.parse.unquote(path).lstrip("/")
+    return p / "index.html" if p.is_dir() or path.endswith("/") else p
+
+
+def status(url):
+    for attempt in range(3):
+        req = urllib.request.Request(url, headers={"User-Agent": "portfolio-linkcheck"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504):
+                return e.code
+            code = e.code
+        except (urllib.error.URLError, TimeoutError) as e:
+            code = str(e)
+        time.sleep(3 * (attempt + 1))
+    return code  # ponytail: still-flaky after 3 tries counts as broken; daily rerun shows if it was transient
+
+
+def check(url, page):
+    if url.startswith(SKIP):
+        return None
+    url = url.split("#")[0]
+    if url.startswith("//"):
+        url = "https:" + url
+    u = urllib.parse.urlsplit(url)
+    if u.scheme and not u.path.strip("/") and u.netloc != CNAME:
+        return None  # bare origin, e.g. <link rel="preconnect">: nothing to fetch
+    target = local_target(page, url)
+    if target is not None and target.exists():
+        return None
+    if target is not None and not url.startswith("http"):
+        return "missing file"  # relative link to a file that is not in the repo
+    s = status(url if url.startswith("http") else f"https://{CNAME}{url}")
+    return None if s == 999 or (isinstance(s, int) and s < 400) else f"HTTP {s}"  # 999: LinkedIn's bot wall
+
+
+def pages():
+    out = subprocess.run(["git", "ls-files", "*.html"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return [ROOT / f for f in out.split() if not f.startswith("drafts/")]
+
+
+def main():
+    seen, bad = {}, []
+    for page in pages():
+        for url in set(LINK.findall(page.read_text())):
+            key = (url if url.startswith("http") else (page.parent.as_posix(), url))
+            if key not in seen:
+                seen[key] = check(url, page)
+            if seen[key]:
+                bad.append(f"{page.relative_to(ROOT)}: {url} -> {seen[key]}")
+    print(f"{len(seen)} links checked")
+    for b in bad:
+        print("BROKEN", b)
+    sys.exit(1 if bad else 0)
+
+
+def selftest():
+    idx = ROOT / "index.html"
+    assert check("#top", idx) is None
+    assert check("mailto:x@example.com", idx) is None
+    assert check("home-video/", idx) is None
+    assert check("no-such-dir/", idx) == "missing file"
+    assert local_target(idx, f"https://{CNAME}/rainer/") == ROOT / "rainer" / "index.html"
+    assert local_target(idx, "https://github.com/x") is None
+    assert check("https://fonts.gstatic.com", idx) is None
+    print("selftest ok")
+
+
+if __name__ == "__main__":
+    selftest() if "--selftest" in sys.argv else main()
