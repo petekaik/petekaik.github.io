@@ -15,4 +15,4 @@ jobs:
       - uses: actions/checkout@v4
         with: { repository: petekaik/petekaik.github.io, path: portfolio, sparse-checkout: .github/scripts }
       - run: python3 portfolio/.github/scripts/check_links.py --repo
-        env: { CHECK_ROOT: repo }
+        env: { GITHUB_TOKEN: "${{ github.token }}", CHECK_ROOT: repo, SITE_BASE: "https://gitpages.morgeweb.com/${{ github.event.repository.name }}/" }
