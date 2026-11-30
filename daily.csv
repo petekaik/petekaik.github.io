@@ -1864,7 +1864,12 @@ date,source,metric,value
 2026-11-29,github,views:viikkoraha-react,0
 2026-11-29,github,views:watchtower-slack,0
 2026-11-29,github,views:webos-webcam-viewer,0
+2026-11-29,site,ref:(direct),3
+2026-11-29,site,visitors,3
 2026-11-30,github,followers,0
 2026-11-30,github,stars,1
 2026-11-30,github,uniques:bounded-home-agents,0
 2026-11-30,github,views:bounded-home-agents,0
+2026-11-30,site,ref:(direct),31
+2026-11-30,site,ref:bing.com,2
+2026-11-30,site,visitors,34
