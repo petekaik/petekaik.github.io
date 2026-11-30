@@ -70,6 +70,44 @@ def pages():
     return [ROOT / f for f in out.split() if not f.startswith("drafts/")]
 
 
+def featured():
+    """Every Selected work repo needs a presentable README and a landing page that answers."""
+    import base64, json, os
+    sys.path.insert(0, str(ROOT / ".github/scripts"))
+    import sync_projects as sp
+    hdr = {"Accept": "application/vnd.github+json", "User-Agent": "portfolio-linkcheck"}
+    if tok := os.environ.get("GITHUB_TOKEN"):
+        hdr["Authorization"] = f"Bearer {tok}"
+    base, bad = sp.site_base(), []
+    for name in sp.FEATURED:
+        api = f"https://api.github.com/repos/{sp.USER}/{name}"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(api, headers=hdr), timeout=20) as r:
+                repo = json.load(r)
+            with urllib.request.urlopen(urllib.request.Request(api + "/readme", headers=hdr), timeout=20) as r:
+                readme = base64.b64decode(json.load(r)["content"]).decode()
+        except urllib.error.HTTPError as e:
+            bad.append(f"{name}: GitHub API {e.code} (repo or README missing)")
+            continue
+        bad += [f"{name}: README {p}" for p in readme_problems(readme)]
+        live = sp.live_url(repo, base)
+        if not live or live.rstrip("/") == base:
+            bad.append(f"{name}: no landing page of its own (got {live})")
+    return bad
+
+
+def readme_problems(text):
+    lines = [l for l in text.splitlines() if l.strip()]
+    out = []
+    if not lines or not lines[0].startswith("# "):
+        out.append("must start with a '# Title' line")
+    if len(lines) < 15:
+        out.append(f"too thin ({len(lines)} non-empty lines, want 15+)")
+    if "\u2014" in text:
+        out.append(f"has {text.count(chr(0x2014))} em dashes")
+    return out
+
+
 def main():
     seen, bad = {}, []
     for page in pages():
@@ -80,6 +118,8 @@ def main():
             if seen[key]:
                 bad.append(f"{page.relative_to(ROOT)}: {url} -> {seen[key]}")
     print(f"{len(seen)} links checked")
+    if "--featured" in sys.argv:
+        bad += [f"featured {b}" for b in featured()]
     for b in bad:
         print("BROKEN", b)
     sys.exit(1 if bad else 0)
@@ -94,6 +134,8 @@ def selftest():
     assert local_target(idx, f"https://{CNAME}/rainer/") == ROOT / "rainer" / "index.html"
     assert local_target(idx, "https://github.com/x") is None
     assert check("https://fonts.gstatic.com", idx) is None
+    assert readme_problems("# T\n" + "x\n" * 20) == []
+    assert len(readme_problems("## How\n" + "x\n" * 3 + "a \u2014 b")) == 3
     print("selftest ok")
 
 
