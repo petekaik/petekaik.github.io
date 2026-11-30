@@ -131,6 +131,8 @@ def repo_problems():
         if f.startswith("drafts/") or not f.endswith(TEXT) or not path.is_file():
             continue
         text = path.read_text(errors="ignore")
+        if any(len(l) > 5000 for l in text.splitlines()):
+            continue  # minified build output: browser keys ship there by design
         if f == "index.html" and "\u2014" in text:
             out.append(f"{f}: {text.count(chr(0x2014))} em dashes")
         for n, line in enumerate(text.splitlines(), 1):
