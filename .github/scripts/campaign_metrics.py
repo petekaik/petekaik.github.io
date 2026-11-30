@@ -16,6 +16,7 @@ import csv
 import datetime as dt
 import html
 import json
+import re
 import os
 import pathlib
 import sys
@@ -42,7 +43,9 @@ def get(url, token=None):
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f"{e.code} {url.split('?')[0]}: {e.read()[:200]!r}") from None
+        body = e.read().decode(errors="replace")
+        msg = re.search(r"error \d+:[^<]*", body)  # GoatCounter errors are HTML pages; keep the message line
+        raise RuntimeError(f"{e.code} {url}: {msg.group(0).strip() if msg else body[:200]}") from None
 
 
 def load(path):
