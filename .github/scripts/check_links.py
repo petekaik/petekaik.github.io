@@ -18,7 +18,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CNAME = (ROOT / "CNAME").read_text().strip() if (ROOT / "CNAME").exists() else ""
 LINK = re.compile(r'(?:href|src)="([^"]+)"')
-SKIP = ("mailto:", "tel:", "javascript:", "data:", "#")
+SKIP = ("mailto:", "tel:", "javascript:", "data:", "#", "https://www.linkedin.com/")  # LinkedIn answers bots with 429/999; profile URL is checked by hand
 
 
 def local_target(page, url):
@@ -62,7 +62,7 @@ def check(url, page):
     if target is not None and not url.startswith("http"):
         return "missing file"  # relative link to a file that is not in the repo
     s = status(url if url.startswith("http") else f"https://{CNAME}{url}")
-    return None if s == 999 or (isinstance(s, int) and s < 400) else f"HTTP {s}"  # 999: LinkedIn's bot wall
+    return None if isinstance(s, int) and s < 400 else f"HTTP {s}"
 
 
 def pages():
