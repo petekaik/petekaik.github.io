@@ -44,8 +44,11 @@ def get(url, token=None):
             return json.load(r)
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
-        msg = re.search(r"error \d+:[^<]*", body)  # GoatCounter errors are HTML pages; keep the message line
-        raise RuntimeError(f"{e.code} {url}: {msg.group(0).strip() if msg else body[:200]}") from None
+        # GoatCounter errors are HTML pages full of CSS: keep the title, heading and message text only
+        parts = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m)).strip()
+                 for m in re.findall(r"<(?:title|h1|p)[^>]*>(.*?)</(?:title|h1|p)>", body, re.S)]
+        msg = " | ".join(p for p in parts if p)[:300] or body[:200]
+        raise RuntimeError(f"{e.code} {url}: {msg}") from None
 
 
 def load(path):
