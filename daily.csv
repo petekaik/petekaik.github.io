@@ -785,6 +785,7 @@ date,source,metric,value
 2026-11-20,github,uniques:jellyfin-orsay-tv,0
 2026-11-20,github,uniques:kibana-healthcheck,0
 2026-11-20,github,uniques:logstash-healthcheck,0
+2026-11-20,github,uniques:multiroom-audio,0
 2026-11-20,github,uniques:multiroom-audio-apt,0
 2026-11-20,github,uniques:nextcloud-ssl,0
 2026-11-20,github,uniques:nginx-healthcheck,0
@@ -840,6 +841,7 @@ date,source,metric,value
 2026-11-20,github,views:jellyfin-orsay-tv,0
 2026-11-20,github,views:kibana-healthcheck,0
 2026-11-20,github,views:logstash-healthcheck,0
+2026-11-20,github,views:multiroom-audio,0
 2026-11-20,github,views:multiroom-audio-apt,0
 2026-11-20,github,views:nextcloud-ssl,0
 2026-11-20,github,views:nginx-healthcheck,0
@@ -896,6 +898,7 @@ date,source,metric,value
 2026-11-21,github,uniques:jellyfin-orsay-tv,0
 2026-11-21,github,uniques:kibana-healthcheck,0
 2026-11-21,github,uniques:logstash-healthcheck,0
+2026-11-21,github,uniques:multiroom-audio,0
 2026-11-21,github,uniques:multiroom-audio-apt,0
 2026-11-21,github,uniques:nextcloud-ssl,0
 2026-11-21,github,uniques:nginx-healthcheck,0
@@ -951,6 +954,7 @@ date,source,metric,value
 2026-11-21,github,views:jellyfin-orsay-tv,0
 2026-11-21,github,views:kibana-healthcheck,0
 2026-11-21,github,views:logstash-healthcheck,0
+2026-11-21,github,views:multiroom-audio,0
 2026-11-21,github,views:multiroom-audio-apt,0
 2026-11-21,github,views:nextcloud-ssl,0
 2026-11-21,github,views:nginx-healthcheck,0
@@ -1007,6 +1011,7 @@ date,source,metric,value
 2026-11-22,github,uniques:jellyfin-orsay-tv,0
 2026-11-22,github,uniques:kibana-healthcheck,0
 2026-11-22,github,uniques:logstash-healthcheck,0
+2026-11-22,github,uniques:multiroom-audio,0
 2026-11-22,github,uniques:multiroom-audio-apt,0
 2026-11-22,github,uniques:nextcloud-ssl,0
 2026-11-22,github,uniques:nginx-healthcheck,0
@@ -1062,6 +1067,7 @@ date,source,metric,value
 2026-11-22,github,views:jellyfin-orsay-tv,0
 2026-11-22,github,views:kibana-healthcheck,0
 2026-11-22,github,views:logstash-healthcheck,0
+2026-11-22,github,views:multiroom-audio,0
 2026-11-22,github,views:multiroom-audio-apt,0
 2026-11-22,github,views:nextcloud-ssl,0
 2026-11-22,github,views:nginx-healthcheck,0
@@ -1118,6 +1124,7 @@ date,source,metric,value
 2026-11-23,github,uniques:jellyfin-orsay-tv,0
 2026-11-23,github,uniques:kibana-healthcheck,0
 2026-11-23,github,uniques:logstash-healthcheck,0
+2026-11-23,github,uniques:multiroom-audio,0
 2026-11-23,github,uniques:multiroom-audio-apt,0
 2026-11-23,github,uniques:nextcloud-ssl,0
 2026-11-23,github,uniques:nginx-healthcheck,0
@@ -1173,6 +1180,7 @@ date,source,metric,value
 2026-11-23,github,views:jellyfin-orsay-tv,0
 2026-11-23,github,views:kibana-healthcheck,0
 2026-11-23,github,views:logstash-healthcheck,0
+2026-11-23,github,views:multiroom-audio,0
 2026-11-23,github,views:multiroom-audio-apt,0
 2026-11-23,github,views:nextcloud-ssl,0
 2026-11-23,github,views:nginx-healthcheck,0
@@ -1229,6 +1237,7 @@ date,source,metric,value
 2026-11-24,github,uniques:jellyfin-orsay-tv,0
 2026-11-24,github,uniques:kibana-healthcheck,0
 2026-11-24,github,uniques:logstash-healthcheck,0
+2026-11-24,github,uniques:multiroom-audio,0
 2026-11-24,github,uniques:multiroom-audio-apt,0
 2026-11-24,github,uniques:nextcloud-ssl,0
 2026-11-24,github,uniques:nginx-healthcheck,0
@@ -1284,6 +1293,7 @@ date,source,metric,value
 2026-11-24,github,views:jellyfin-orsay-tv,0
 2026-11-24,github,views:kibana-healthcheck,0
 2026-11-24,github,views:logstash-healthcheck,0
+2026-11-24,github,views:multiroom-audio,0
 2026-11-24,github,views:multiroom-audio-apt,0
 2026-11-24,github,views:nextcloud-ssl,0
 2026-11-24,github,views:nginx-healthcheck,0
@@ -1340,6 +1350,7 @@ date,source,metric,value
 2026-11-25,github,uniques:jellyfin-orsay-tv,0
 2026-11-25,github,uniques:kibana-healthcheck,0
 2026-11-25,github,uniques:logstash-healthcheck,1
+2026-11-25,github,uniques:multiroom-audio,0
 2026-11-25,github,uniques:multiroom-audio-apt,0
 2026-11-25,github,uniques:nextcloud-ssl,0
 2026-11-25,github,uniques:nginx-healthcheck,1
@@ -1395,6 +1406,7 @@ date,source,metric,value
 2026-11-25,github,views:jellyfin-orsay-tv,0
 2026-11-25,github,views:kibana-healthcheck,0
 2026-11-25,github,views:logstash-healthcheck,1
+2026-11-25,github,views:multiroom-audio,0
 2026-11-25,github,views:multiroom-audio-apt,0
 2026-11-25,github,views:nextcloud-ssl,0
 2026-11-25,github,views:nginx-healthcheck,1
@@ -1451,6 +1463,7 @@ date,source,metric,value
 2026-11-26,github,uniques:jellyfin-orsay-tv,0
 2026-11-26,github,uniques:kibana-healthcheck,0
 2026-11-26,github,uniques:logstash-healthcheck,0
+2026-11-26,github,uniques:multiroom-audio,0
 2026-11-26,github,uniques:multiroom-audio-apt,0
 2026-11-26,github,uniques:nextcloud-ssl,0
 2026-11-26,github,uniques:nginx-healthcheck,0
@@ -1506,6 +1519,7 @@ date,source,metric,value
 2026-11-26,github,views:jellyfin-orsay-tv,0
 2026-11-26,github,views:kibana-healthcheck,0
 2026-11-26,github,views:logstash-healthcheck,0
+2026-11-26,github,views:multiroom-audio,0
 2026-11-26,github,views:multiroom-audio-apt,0
 2026-11-26,github,views:nextcloud-ssl,0
 2026-11-26,github,views:nginx-healthcheck,0
@@ -1562,6 +1576,7 @@ date,source,metric,value
 2026-11-27,github,uniques:jellyfin-orsay-tv,0
 2026-11-27,github,uniques:kibana-healthcheck,0
 2026-11-27,github,uniques:logstash-healthcheck,0
+2026-11-27,github,uniques:multiroom-audio,0
 2026-11-27,github,uniques:multiroom-audio-apt,0
 2026-11-27,github,uniques:nextcloud-ssl,0
 2026-11-27,github,uniques:nginx-healthcheck,0
@@ -1617,6 +1632,7 @@ date,source,metric,value
 2026-11-27,github,views:jellyfin-orsay-tv,0
 2026-11-27,github,views:kibana-healthcheck,0
 2026-11-27,github,views:logstash-healthcheck,0
+2026-11-27,github,views:multiroom-audio,0
 2026-11-27,github,views:multiroom-audio-apt,0
 2026-11-27,github,views:nextcloud-ssl,0
 2026-11-27,github,views:nginx-healthcheck,0
@@ -1675,6 +1691,7 @@ date,source,metric,value
 2026-11-28,github,uniques:jellyfin-orsay-tv,0
 2026-11-28,github,uniques:kibana-healthcheck,0
 2026-11-28,github,uniques:logstash-healthcheck,0
+2026-11-28,github,uniques:multiroom-audio,0
 2026-11-28,github,uniques:multiroom-audio-apt,0
 2026-11-28,github,uniques:nextcloud-ssl,0
 2026-11-28,github,uniques:nginx-healthcheck,0
@@ -1730,6 +1747,7 @@ date,source,metric,value
 2026-11-28,github,views:jellyfin-orsay-tv,0
 2026-11-28,github,views:kibana-healthcheck,0
 2026-11-28,github,views:logstash-healthcheck,0
+2026-11-28,github,views:multiroom-audio,0
 2026-11-28,github,views:multiroom-audio-apt,0
 2026-11-28,github,views:nextcloud-ssl,0
 2026-11-28,github,views:nginx-healthcheck,0
@@ -1789,6 +1807,7 @@ date,source,metric,value
 2026-11-29,github,uniques:jellyfin-orsay-tv,1
 2026-11-29,github,uniques:kibana-healthcheck,0
 2026-11-29,github,uniques:logstash-healthcheck,0
+2026-11-29,github,uniques:multiroom-audio,0
 2026-11-29,github,uniques:multiroom-audio-apt,0
 2026-11-29,github,uniques:nextcloud-ssl,0
 2026-11-29,github,uniques:nginx-healthcheck,0
@@ -1844,6 +1863,7 @@ date,source,metric,value
 2026-11-29,github,views:jellyfin-orsay-tv,1
 2026-11-29,github,views:kibana-healthcheck,0
 2026-11-29,github,views:logstash-healthcheck,0
+2026-11-29,github,views:multiroom-audio,0
 2026-11-29,github,views:multiroom-audio-apt,0
 2026-11-29,github,views:nextcloud-ssl,0
 2026-11-29,github,views:nginx-healthcheck,0
@@ -1903,6 +1923,7 @@ date,source,metric,value
 2026-11-30,github,uniques:jellyfin-orsay-tv,1
 2026-11-30,github,uniques:kibana-healthcheck,0
 2026-11-30,github,uniques:logstash-healthcheck,0
+2026-11-30,github,uniques:multiroom-audio,0
 2026-11-30,github,uniques:multiroom-audio-apt,1
 2026-11-30,github,uniques:nextcloud-ssl,0
 2026-11-30,github,uniques:nginx-healthcheck,1
@@ -1958,6 +1979,7 @@ date,source,metric,value
 2026-11-30,github,views:jellyfin-orsay-tv,1
 2026-11-30,github,views:kibana-healthcheck,0
 2026-11-30,github,views:logstash-healthcheck,0
+2026-11-30,github,views:multiroom-audio,0
 2026-11-30,github,views:multiroom-audio-apt,1
 2026-11-30,github,views:nextcloud-ssl,0
 2026-11-30,github,views:nginx-healthcheck,1
@@ -2020,6 +2042,7 @@ date,source,metric,value
 2026-12-01,github,uniques:jellyfin-orsay-tv,1
 2026-12-01,github,uniques:kibana-healthcheck,0
 2026-12-01,github,uniques:logstash-healthcheck,0
+2026-12-01,github,uniques:multiroom-audio,0
 2026-12-01,github,uniques:multiroom-audio-apt,0
 2026-12-01,github,uniques:nextcloud-ssl,0
 2026-12-01,github,uniques:nginx-healthcheck,0
@@ -2075,6 +2098,7 @@ date,source,metric,value
 2026-12-01,github,views:jellyfin-orsay-tv,1
 2026-12-01,github,views:kibana-healthcheck,0
 2026-12-01,github,views:logstash-healthcheck,0
+2026-12-01,github,views:multiroom-audio,0
 2026-12-01,github,views:multiroom-audio-apt,0
 2026-12-01,github,views:nextcloud-ssl,0
 2026-12-01,github,views:nginx-healthcheck,0
@@ -2135,6 +2159,7 @@ date,source,metric,value
 2026-12-02,github,uniques:jellyfin-orsay-tv,0
 2026-12-02,github,uniques:kibana-healthcheck,0
 2026-12-02,github,uniques:logstash-healthcheck,0
+2026-12-02,github,uniques:multiroom-audio,0
 2026-12-02,github,uniques:multiroom-audio-apt,0
 2026-12-02,github,uniques:nextcloud-ssl,0
 2026-12-02,github,uniques:nginx-healthcheck,0
@@ -2190,6 +2215,7 @@ date,source,metric,value
 2026-12-02,github,views:jellyfin-orsay-tv,0
 2026-12-02,github,views:kibana-healthcheck,0
 2026-12-02,github,views:logstash-healthcheck,0
+2026-12-02,github,views:multiroom-audio,0
 2026-12-02,github,views:multiroom-audio-apt,0
 2026-12-02,github,views:nextcloud-ssl,0
 2026-12-02,github,views:nginx-healthcheck,0
@@ -2250,6 +2276,7 @@ date,source,metric,value
 2026-12-03,github,uniques:jellyfin-orsay-tv,0
 2026-12-03,github,uniques:kibana-healthcheck,0
 2026-12-03,github,uniques:logstash-healthcheck,0
+2026-12-03,github,uniques:multiroom-audio,0
 2026-12-03,github,uniques:multiroom-audio-apt,0
 2026-12-03,github,uniques:nextcloud-ssl,0
 2026-12-03,github,uniques:nginx-healthcheck,0
@@ -2305,6 +2332,7 @@ date,source,metric,value
 2026-12-03,github,views:jellyfin-orsay-tv,0
 2026-12-03,github,views:kibana-healthcheck,0
 2026-12-03,github,views:logstash-healthcheck,0
+2026-12-03,github,views:multiroom-audio,0
 2026-12-03,github,views:multiroom-audio-apt,0
 2026-12-03,github,views:nextcloud-ssl,0
 2026-12-03,github,views:nginx-healthcheck,0
