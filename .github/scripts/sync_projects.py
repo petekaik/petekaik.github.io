@@ -28,11 +28,11 @@ FEATURED = {
     "sentinel": "Monitoring for a small home fleet where UNKNOWN is a first-class result, not a guess. Standard-library Python, one SQLite store, and a dashboard designed to be the fleet's only dead-man switch. After its analysis engine failed silently for 25 days, the monitor now watches itself: a check goes amber on one failed run and red on three.",
     "webos-webcam-viewer": "Live IP cameras on an LG TV, driven entirely by the remote. Plain ES5 because webOS 4 ships Chromium 53; motion alerts arrive from one HTTP request.",
     "pvr-cubox-fleet": "Two network-booted CuBox nodes that batch-deinterlace a DVB library on the i.MX6 hardware encoder, a design chosen from measurements, so Jellyfin can direct-play it forever after.",
-    "multiroom-audio-apt": "A signed apt repository of AirPlay 2 and Spotify Connect for the Raspberry Pi Zero, built unmodified from upstream tags in CI under ARMv6 emulation, with stable and canary channels.",
+    "multiroom-audio": "Turns a Raspberry Pi Zero W and a USB DAC into an AirPlay 2 and Spotify Connect speaker. Upstream players are built unmodified in CI under ARMv6 emulation and shipped as one signed apt package per device, canary first, promoted to stable after a soak.",
     "viikkoraha-react": "Weekly-allowance tracker for families: a React 19 PWA whose only database is the family's own Google Sheet. Installable, offline-friendly, no backend.",
 }
-# Live links for apps hosted somewhere other than the repo's own Pages/homepage.
-LIVE = {"viikkoraha-react": "/viikkoraha/"}
+# Live links for apps hosted somewhere other than the repo's own Pages/homepage (on this site or another repo's Pages).
+LIVE = {"viikkoraha-react": "/viikkoraha/", "multiroom-audio": "/multiroom-audio-apt/"}  # multiroom-audio: its apt repo landing page
 ARCHIVE_BEFORE = 2025  # repos last pushed before this year go into the collapsed archive
 
 
