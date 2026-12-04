@@ -126,10 +126,10 @@ platform renewal run with agile methods. Additional role: Cutover Lead.
 
 Every repo shown under *Selected work* follows one flow (agreed 30 Nov 2026):
 
-1. The project session opens the PR and messages Career Builder (the session in this repo) a fact sheet: what changed, each figure with a pinned SHA and file line range, and what is not measured.
+1. The project session opens the PR with the fact sheet in its description (what changed, each figure with a pinned SHA and file line range, and what is not measured) and adds the `qa-review` label. GitHub is the only channel between projects: Career Builder checks for `qa-review` PRs every two hours and watches each one, so questions and answers go in PR comments. A question outside a PR goes in an issue with the same label.
 2. The **Portfolio checks** workflow must pass: README shape, no em dashes, links resolve, no secrets, home network addresses or email addresses in tracked text.
 3. Career Builder reviews: each figure against its cited line, each claim against this file, caveats present, nothing private, and the portfolio and LinkedIn copy still agree. The review is posted as a PR comment with the checklist, so every merge has a written review behind it.
-4. Career Builder merges if the review passes, and sends it back with the reasons if not. Project sessions do not merge their own PRs.
+4. Career Builder merges if the review passes (label `qa-approved`), and sends it back with the reasons if not (label `qa-changes`). The project session pushes fixes to the same branch and replies in the PR; Career Builder re-reviews. Project sessions do not merge their own PRs.
 5. After the merge, Career Builder updates the portfolio pages and copy that depend on it.
 
 
