@@ -59,6 +59,57 @@ Sources: the "Signs of AI writing" patterns behind the MIT-licensed humanizer sk
 and the copy rules in juliobsz/skills (`awwwards/references/content.md`). We copy the rules, not the
 skills.
 
+## Signature term: Digital Upcycling
+
+**Definition:** Digital Upcycling is Pete's point of view for home hobbyists and enthusiasts: it is
+wasteful to throw away working processing power when it can be upcycled into a useful function.
+An old board, TV or set-top box keeps its hardware; the software, packaging and operations around
+it become modern, so it does a real job again.
+
+It has two sides:
+1. **Second life:** hardware that is retired or too slow for its first job gets a new, useful one.
+2. **Keep it current:** hardware still in use doesn't drop out of use just because the vendor
+   stopped shipping updates or features. It gets them from outside, and sometimes ends up doing
+   more than what is otherwise available for it.
+
+**Scope:** home and hobby hardware only. Enterprise is a different beast: maintainability, spare
+parts, support and scaling outweigh a one-off hardware saving, so the term is not a pitch for
+keeping old kit alive in a company. Don't tie it to client work or to systems renewal programmes.
+
+**Status of the term (checked 5 Dec 2026):** used in fashion and design for AI or virtual redesign
+of old garments (Dutch Design Week 2015, Circle Economy, FIT) and in one HCI workshop paper, but
+not as a name for IT or legacy-platform renewal. No trade mark contains "digital upcycling" in
+TMview (EUIPO, national EU offices incl. Finland's PRH, USPTO). Related marks exist: UPCYCLING
+(EUIPO, class 35) and UPCYCLING DATA (USPTO, class 42, software). So the phrase can be owned in
+use, in the IT sense, but not as an exclusive mark without legal advice.
+
+**How to use it:**
+- Say "Digital Upcycling" with capitals when it is the label, "digitally upcycled" in running text.
+- Frame it as a personal view for hobbyists ("my view", "at home"), never as enterprise advice.
+- Claim the framing, not the invention: "what I call Digital Upcycling", never "I invented".
+- Every use points at an artefact: the device, its age or limit, and what now runs on it.
+- Not every project is upcycling. Use it only where an old or constrained platform is the starting
+  point. Greenfield builds (clairvoyant-optics, rainer-devloop, viikkoraha-react) don't get the label.
+- Hashtag, when one is used: #DigitalUpcycling (counts toward the two-hashtag limit).
+
+**Projects that qualify today** (each fact is already in its featured blurb in
+`.github/scripts/sync_projects.py`):
+- multiroom-audio (both sides): a Raspberry Pi Zero W (ARMv6) becomes an AirPlay 2 and Spotify Connect speaker,
+  with CI-built signed apt packages and canary releases.
+- webos-webcam-viewer (keep it current): the living room LG TV runs webOS 4, whose browser is
+  Chromium 53. A plain ES5 app adds live IP camera viewing, driven entirely by the remote.
+- pvr-cubox-fleet (second life): two CuBox i.MX6 nodes use their hardware encoder to convert a DVB library once,
+  so Jellyfin can direct-play it.
+- home-automation-renewal fits too, but the repo is private, so it can be named in posts and not
+  shown as a featured card.
+- Not an upcycling case: spotify-curator (Spotify is a current platform, not old hardware).
+
+**Where it goes:**
+- Site hero intro: one sentence naming the term (done in the PR that added this section).
+- LinkedIn About: add the same sentence after the campaign ends (12 Dec 2026 or later). The headline
+  stays as is until Pete decides.
+- Project posts for the three projects above can open with the device and its age, then the term.
+
 ## LinkedIn refresh
 
 ### Fix first (the profile is "dusty" because of these)
