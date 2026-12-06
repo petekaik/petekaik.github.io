@@ -37,14 +37,14 @@ AI-assisted development.
 
 ## Signature term: Digital Upcycling
 
-**Definition:** Digital Upcycling is getting new value out of platforms that are outdated,
-unsupported or written off, by renewing what runs on them instead of replacing them. The hardware,
-system or data stays; the software, delivery and operations around it become modern.
+**Definition:** Digital Upcycling is Pete's point of view for home hobbyists and enthusiasts: it is
+wasteful to throw away working processing power when it can be upcycled into a useful function.
+An old board, TV or set-top box keeps its hardware; the software, packaging and operations around
+it become modern, so it does a real job again.
 
-**Why it fits:** It names the thread that runs through both halves of the career. At work:
-systems renewal (QA tooling moved from on-premises to SaaS at OP; today a core business platform
-renewal with migration, reconciliation and cutover). At home: old devices given a second life with
-modern CI, signed packages and monitoring.
+**Scope:** home and hobby hardware only. Enterprise is a different beast: maintainability, spare
+parts, support and scaling outweigh a one-off hardware saving, so the term is not a pitch for
+keeping old kit alive in a company. Don't tie it to client work or to systems renewal programmes.
 
 **Status of the term (checked 5 Dec 2026):** used in fashion and design for AI or virtual redesign
 of old garments (Dutch Design Week 2015, Circle Economy, FIT) and in one HCI workshop paper, but
@@ -55,6 +55,7 @@ use, in the IT sense, but not as an exclusive mark without legal advice.
 
 **How to use it:**
 - Say "Digital Upcycling" with capitals when it is the label, "digitally upcycled" in running text.
+- Frame it as a personal view for hobbyists ("my view", "at home"), never as enterprise advice.
 - Claim the framing, not the invention: "what I call Digital Upcycling", never "I invented".
 - Every use points at an artefact: the device, its age or limit, and what now runs on it.
 - Not every project is upcycling. Use it only where an old or constrained platform is the starting
