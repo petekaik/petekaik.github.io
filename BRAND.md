@@ -42,6 +42,12 @@ wasteful to throw away working processing power when it can be upcycled into a u
 An old board, TV or set-top box keeps its hardware; the software, packaging and operations around
 it become modern, so it does a real job again.
 
+It has two sides:
+1. **Second life:** hardware that is retired or too slow for its first job gets a new, useful one.
+2. **Keep it current:** hardware still in use doesn't drop out of use just because the vendor
+   stopped shipping updates or features. It gets them from outside, and sometimes ends up doing
+   more than what is otherwise available for it.
+
 **Scope:** home and hobby hardware only. Enterprise is a different beast: maintainability, spare
 parts, support and scaling outweigh a one-off hardware saving, so the term is not a pitch for
 keeping old kit alive in a company. Don't tie it to client work or to systems renewal programmes.
@@ -64,14 +70,15 @@ use, in the IT sense, but not as an exclusive mark without legal advice.
 
 **Projects that qualify today** (each fact is already in its featured blurb in
 `.github/scripts/sync_projects.py`):
-- multiroom-audio: a Raspberry Pi Zero W (ARMv6) becomes an AirPlay 2 and Spotify Connect speaker,
+- multiroom-audio (both sides): a Raspberry Pi Zero W (ARMv6) becomes an AirPlay 2 and Spotify Connect speaker,
   with CI-built signed apt packages and canary releases.
-- pvr-cubox-fleet: two CuBox i.MX6 nodes use their hardware encoder to convert a DVB library once,
+- webos-webcam-viewer (keep it current): the living room LG TV runs webOS 4, whose browser is
+  Chromium 53. A plain ES5 app adds live IP camera viewing, driven entirely by the remote.
+- pvr-cubox-fleet (second life): two CuBox i.MX6 nodes use their hardware encoder to convert a DVB library once,
   so Jellyfin can direct-play it.
 - home-automation-renewal fits too, but the repo is private, so it can be named in posts and not
   shown as a featured card.
-- Not upcycling cases: spotify-curator (Spotify is a current platform) and webos-webcam-viewer
-  (the LG TV is the living room TV, still in daily use; it adds a function, it isn't rescued).
+- Not an upcycling case: spotify-curator (Spotify is a current platform, not old hardware).
 
 **Where it goes:**
 - Site hero intro: one sentence naming the term (done in the PR that added this section).
