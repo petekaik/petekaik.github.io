@@ -35,6 +35,30 @@ AI-assisted development.
 - Client names stay confidential. Industry and scale are fine.
 - English for reach; Finnish posts are fine for Finnish-only projects.
 
+### Writing that sounds like a person
+
+Readers now spot machine-written text by its habits. These rules apply to Pete, the PR team and every
+agent that drafts a post, README or portfolio card.
+
+- State, don't stage. No "Not X, but Y", no one-line dramatic closer, no run-up before the point, no
+  arguing with someone who isn't there.
+- Vary the rhythm. No default lists of three, no repeated sentence openings, no stacked qualifiers.
+- Say is, are, has. Not "serves as", "stands as" or "boasts".
+- Banned words: elevate, seamless, unleash, cutting-edge, next-gen, synergy, pixel-perfect, delve,
+  leverage, testament, game-changer, landscape, journey. Banned phrases: "where X meets Y", "not just
+  X, but Y", "in today's fast-paced world".
+- No borrowed authority or inflation ("experts agree", "revolutionary"). Give a number or a named
+  technology instead.
+- No formatting as decoration: no bold for emphasis, and no headings or bullet lists in LinkedIn posts.
+- No chatbot leftovers ("Great question", "I hope this helps"), and don't repeat the heading in the
+  first sentence.
+- Never invent a number, quote, logo or result. If it wasn't supplied, leave it out.
+- Read-aloud test: would Pete say this sentence to another hobbyist at a meetup? If not, rewrite it.
+
+Sources: the "Signs of AI writing" patterns behind the MIT-licensed humanizer skill (blader/humanizer)
+and the copy rules in juliobsz/skills (`awwwards/references/content.md`). We copy the rules, not the
+skills.
+
 ## LinkedIn refresh
 
 ### Fix first (the profile is "dusty" because of these)
@@ -131,6 +155,18 @@ Every repo shown under *Selected work* follows one flow (agreed 30 Nov 2026):
 3. Career Builder reviews: each figure against its cited line, each claim against this file, caveats present, nothing private, and the portfolio and LinkedIn copy still agree. The review is posted as a PR comment with the checklist, so every merge has a written review behind it.
 4. Career Builder merges if the review passes (label `qa-approved`), and sends it back with the reasons if not (label `qa-changes`). The project session pushes fixes to the same branch and replies in the PR; Career Builder re-reviews. Project sessions do not merge their own PRs.
 5. After the merge, Career Builder updates the portfolio pages and copy that depend on it.
+
+#### Copy checklist for reviews
+
+Career Builder checks these on any PR that changes a post, README intro or portfolio card:
+
+- None of the banned words or phrases from *Writing that sounds like a person*.
+- A featured write-up gives the problem in two or three sentences, the decision that made it work,
+  what shipped, and a real outcome only.
+- No invented metrics, testimonials or logo walls.
+- Meta descriptions are unique per page, 120 to 160 characters, written as sentences.
+- Alt text describes what the image shows and why it is there.
+- One name per action across the site: if a link says "Read the code", it says that everywhere.
 
 
 ### Release-to-post checklist
