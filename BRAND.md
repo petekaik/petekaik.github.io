@@ -35,6 +35,49 @@ AI-assisted development.
 - Client names stay confidential. Industry and scale are fine.
 - English for reach; Finnish posts are fine for Finnish-only projects.
 
+## Signature term: Digital Upcycling
+
+**Definition:** Digital Upcycling is getting new value out of platforms that are outdated,
+unsupported or written off, by renewing what runs on them instead of replacing them. The hardware,
+system or data stays; the software, delivery and operations around it become modern.
+
+**Why it fits:** It names the thread that runs through both halves of the career. At work:
+systems renewal (QA tooling moved from on-premises to SaaS at OP; today a core business platform
+renewal with migration, reconciliation and cutover). At home: old devices given a second life with
+modern CI, signed packages and monitoring.
+
+**Status of the term (checked 5 Dec 2026):** used in fashion and design for AI or virtual redesign
+of old garments (Dutch Design Week 2015, Circle Economy, FIT) and in one HCI workshop paper, but
+not as a name for IT or legacy-platform renewal. No trade mark contains "digital upcycling" in
+TMview (EUIPO, national EU offices incl. Finland's PRH, USPTO). Related marks exist: UPCYCLING
+(EUIPO, class 35) and UPCYCLING DATA (USPTO, class 42, software). So the phrase can be owned in
+use, in the IT sense, but not as an exclusive mark without legal advice.
+
+**How to use it:**
+- Say "Digital Upcycling" with capitals when it is the label, "digitally upcycled" in running text.
+- Claim the framing, not the invention: "what I call Digital Upcycling", never "I invented".
+- Every use points at an artefact: the device, its age or limit, and what now runs on it.
+- Not every project is upcycling. Use it only where an old or constrained platform is the starting
+  point. Greenfield builds (clairvoyant-optics, rainer-devloop, viikkoraha-react) don't get the label.
+- Hashtag, when one is used: #DigitalUpcycling (counts toward the two-hashtag limit).
+
+**Projects that qualify today** (each fact is already in its featured blurb in
+`.github/scripts/sync_projects.py`):
+- multiroom-audio: a Raspberry Pi Zero W (ARMv6) becomes an AirPlay 2 and Spotify Connect speaker,
+  with CI-built signed apt packages and canary releases.
+- webos-webcam-viewer: an LG TV on webOS 4 (Chromium 53) becomes a live camera wall, in plain ES5.
+- pvr-cubox-fleet: two CuBox i.MX6 nodes use their hardware encoder to convert a DVB library once,
+  so Jellyfin can direct-play it.
+- home-automation-renewal fits too, but the repo is private, so it can be named in posts and not
+  shown as a featured card.
+- spotify-curator is not an upcycling case: Spotify is a current platform.
+
+**Where it goes:**
+- Site hero intro: one sentence naming the term (done in the PR that added this section).
+- LinkedIn About: add the same sentence after the campaign ends (12 Dec 2026 or later). The headline
+  stays as is until Pete decides.
+- Project posts for the three projects above can open with the device and its age, then the term.
+
 ## LinkedIn refresh
 
 ### Fix first (the profile is "dusty" because of these)
