@@ -5,18 +5,73 @@ Any person or agent updating public copy reads this first.
 
 ## Positioning
 
-**One line:** Agile delivery leader who builds with AI hands-on.
+Agreed with Pete on 6 Dec 2026 (PR team interview). Applies to the site, LinkedIn and GitHub from
+12 Dec 2026, after the current campaign ends.
+
+**One line:** I redesign how teams deliver, so agents do the heavy lifting and people stay in control.
+
+**Backing line:** I set AI agents to do delivery work, with guardrails you can audit.
+
+**Point of view.** This is Pete's personal opinion, never Deloitte's message. IT delivery keeps
+asking more output from the same limited people, and that pace isn't sustainable. AI agents can
+change it, but only when the work is redesigned and governed. Bolted onto the old way of working,
+they add review and rework instead of taking load off people. Changing the technology is the easy
+part; changing how people and organisations work is the slow part, and that is where Pete works.
+
+**What leads:** ways-of-working change. Speed is the proof, not the offer. Copy that sells Pete as a
+faster pair of hands is off-brief.
 
 **Why it is rare:** Most AI builders have never run a multi-vendor program, and most program
 managers have never shipped an AI system. Petteri has done both:
 
 - 19 years of software delivery (2007–today): test analyst, test manager, development manager at
   OP Financial Group, then program and project manager, QA manager, agile coach and stream lead at Deloitte (2019–present).
-- 2026: complete systems built hands-on with AI agents, each with CI, tests and measurements.
+- 2026: complete systems built hands-on with AI agents, each with CI, tests and measurements, and
+  every change reviewed before it merges.
 
-**Target roles:** AI transformation or AI delivery lead; program or project manager for AI and
-data initiatives; head of QA/quality engineering for teams adopting AI; agile coach for
-AI-assisted development.
+**Readers we write for:** CIOs, CTOs, COOs and delivery leaders, mostly in small and mid-size
+companies and in financial services, who are ready to change how work gets done, whether in one
+bold move or a pilot on one scenario. Second audience: peers in delivery, QA and agile coaching.
+
+**What Pete works on** (replaces the old target-role list; not a job search):
+- Redesigning delivery so AI agents do the build, test and operations work, and people decide.
+- Governance for agent-built work: decision boundaries, review, audit trails.
+- Building new systems, or renewing old ones, with agent-driven methods and daily DevOps loops.
+
+**How bold to be (until mid-2027): a clear opinion.** Say plainly that the old delivery model is
+running out and that redesigned, agent-accelerated delivery is the way forward. Back each claim with
+a source or an artefact. Hold back the full future-of-work vision for later; it is Pete's call when.
+
+**Between the lines, never stated:** the copy never lists work Pete won't take, never criticises a
+client, employer or team, and never makes a sales offer while he is at Deloitte. The reader should
+still be able to tell that he has no interest in delivery done the old way.
+
+**Deloitte and client rules** (Pete, 6 Dec 2026): Deloitte has a brand to manage, and Pete has his own.
+- No client work in public copy, directly or indirectly. Lessons from client engagements can only
+  appear as general experience ("in large multi-vendor programs I've seen..."), with no detail that
+  could point to a client: no name, project, date, system, country plus industry combination, or
+  team size.
+- Deloitte Insights reports can be cited as Pete's reading: name the report and year, quote what the
+  report says, not its headline. Never write as if speaking for Deloitte.
+- Proof comes from Pete's own public builds, from general career history already on LinkedIn, and
+  from public research. When in doubt, leave it out.
+
+**Evidence base** (read in full, 6 Dec 2026; notes kept in the Career Builder project):
+- Deloitte, State of AI in the Enterprise 2026 (3,235 leaders, 24 countries): 74% expect to use AI
+  agents at least moderately by 2027; 21% have a mature governance model for them.
+- Deloitte, The impact of agentic AI in software engineering (May 2026): "Governance gaps can erase
+  productivity gains." No speed figures, so don't cite it for speed.
+- Deloitte, Reshaping operations for agentic AI (Sep 2026): value comes from redesigning end-to-end
+  work, not automating existing tasks.
+- Deloitte, workplace well-being research (2023, 3,150 workers and executives): 52% often exhausted,
+  74% struggle to disconnect; over three in four executives wrongly think well-being improved. Say
+  the year; it predates agents.
+- Feng, Afroz and Sarma, From Gains to Strains (ICSE-SEIS 2026, 442 developers): GenAI adoption is
+  linked to higher burnout through workload and rework; autonomy buffers it.
+- Atlassian, State of Developer Experience 2026 (1,500+ practitioners): 87% ship faster with AI,
+  only 28% feel less friction, 49% spend 4+ hours a week reviewing AI output.
+- None of these gives a speed multiple. No "10x" and no "days instead of months" until Pete has a
+  measured case of his own.
 
 **Proof points to repeat** (verifiable on LinkedIn or in public repos):
 - Seven-figure budget, 30+ product owners, 100+ products, 40+ vendors (OP, Development Manager)
@@ -26,6 +81,15 @@ AI-assisted development.
 - On-device computer vision with YOLOv8 and ArcFace, 113+ tests (clairvoyant-optics)
 - LLM agent skill running in Docker (spotify-curator)
 - Architecture chosen from benchmarks: 0.30× vs 1.36× realtime (pvr-cubox-fleet)
+- Governed agent work in the open: agent sessions open PRs with a fact sheet, a reviewer checks each
+  claim against this file, and nothing merges without a written review (this repo's PR history)
+
+**Proof to build in the first half of 2027:**
+1. One measured case from Pete's own public builds: a task, a fair estimate or record of how long it
+   took the manual way, the time with agents, and who checked the result.
+2. A public write-up of the governed agent workflow above, as an answer to the governance gap.
+3. A general lesson on changing how a team works, drawn from career experience with no client
+   detail, or from a team Pete runs outside client work.
 
 ## Voice
 
@@ -123,11 +187,13 @@ use, in the IT sense, but not as an exclusive mark without legal advice.
    development, Agile program management, Quality engineering. Keep SAFe, ITIL, Azure DevOps lower down.
 5. **Deloitte appears as three separate entries.** Merge them into one, Deloitte 2019–present, with the roles inside.
 6. **Add a Featured section**: the portfolio, clairvoyant-optics, spotify-curator.
-7. Turn on **Open to work** for recruiters only, if you want that, with the target roles above.
+7. Leave **Open to work** off. The profile is a point of view with proof, not a job search.
 
 ### Headline (220 characters max)
 
-Agile delivery leader who builds with AI | 19 years in software quality, programs and DevOps | Deloitte, ex-OP | Shipping AI-built systems end to end
+Current: Agile delivery leader who builds with AI | 19 years in software quality, programs and DevOps | Deloitte, ex-OP | Shipping AI-built systems end to end
+
+Proposed for 12 Dec or later, when Pete approves: I redesign how teams deliver with AI agents, with guardrails you can audit | 19 years in delivery, quality and programs | Deloitte, ex-OP
 
 ### About
 
@@ -149,8 +215,9 @@ happens when a team builds with it.
 Currently Migration and Reconciliation Stream Lead and Cutover Lead in a core business platform
 renewal for a financial-sector client.
 
-Interested in: AI delivery and transformation roles, program leadership for AI and data
-initiatives, quality engineering for teams adopting AI.
+My view: asking more output from the same people isn't sustainable, and AI agents only help when
+the work around them is redesigned and governed. That is what I work on: delivery where agents do
+the heavy lifting, people stay in control, and every change can be audited.
 
 Portfolio and code: https://gitpages.morgeweb.com/
 
