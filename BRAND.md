@@ -53,6 +53,8 @@ still be able to tell that he has no interest in delivery done the old way.
   team size.
 - Deloitte Insights reports can be cited as Pete's reading: name the report and year, quote what the
   report says, not its headline. Never write as if speaking for Deloitte.
+- Exception: the LinkedIn experience history stays as written. It names clients only by sector,
+  which Pete judged vague enough (6 Dec 2026). Posts and new copy follow the rule above.
 - Proof comes from Pete's own public builds, from general career history already on LinkedIn, and
   from public research. When in doubt, leave it out.
 
