@@ -66,12 +66,12 @@ use, in the IT sense, but not as an exclusive mark without legal advice.
 `.github/scripts/sync_projects.py`):
 - multiroom-audio: a Raspberry Pi Zero W (ARMv6) becomes an AirPlay 2 and Spotify Connect speaker,
   with CI-built signed apt packages and canary releases.
-- webos-webcam-viewer: an LG TV on webOS 4 (Chromium 53) becomes a live camera wall, in plain ES5.
 - pvr-cubox-fleet: two CuBox i.MX6 nodes use their hardware encoder to convert a DVB library once,
   so Jellyfin can direct-play it.
 - home-automation-renewal fits too, but the repo is private, so it can be named in posts and not
   shown as a featured card.
-- spotify-curator is not an upcycling case: Spotify is a current platform.
+- Not upcycling cases: spotify-curator (Spotify is a current platform) and webos-webcam-viewer
+  (the LG TV is the living room TV, still in daily use; it adds a function, it isn't rescued).
 
 **Where it goes:**
 - Site hero intro: one sentence naming the term (done in the PR that added this section).
