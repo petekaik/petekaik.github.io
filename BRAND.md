@@ -264,6 +264,7 @@ platform renewal run with agile methods. Additional role: Cutover Lead.
 | `Sync projects` GitHub Action | Rebuilds the project timeline and lists in `index.html` from the GitHub API; commits only if something changed | Daily 05:17 UTC, on push, or manually from the Actions tab |
 | You | Curate `FEATURED` blurbs and `LIVE` links in `.github/scripts/sync_projects.py`; edit the Career section in `index.html` | When a project or role is worth showing |
 | Weekly AI routine (optional) | Reviews the last week's repo activity, proposes blurb updates as a PR and drafts one LinkedIn post following this file | Weekly, once you approve setting it up |
+| Laptop QA session + Career Builder | QA files a `portfolio-news` issue (template in `.github/ISSUE_TEMPLATE/`) when something ships, changes a lot or goes public. Career Builder comments with draft portfolio copy and LinkedIn points, then labels it `portfolio-picked-up`; Pete decides what is published | Issue on release; Career Builder checks daily |
 
 
 ### Pull requests: review and merge

@@ -1,0 +1,62 @@
+# Filed by the laptop QA session (or Pete) when something portfolio-worthy ships.
+# Career Builder reads open portfolio-news issues daily, comments with draft portfolio copy and
+# LinkedIn points, and adds portfolio-picked-up. Pete decides what gets published.
+name: Portfolio news
+description: Something shipped, changed a lot or became public that could go in the portfolio, CV or a post.
+title: "[portfolio-news] <project>: <what happened>"
+labels: [portfolio-news]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        File one issue per change. Use it for major changes (for example a new data source such as
+        MusicBrainz or ListenBrainz), a tagged release, or a repo or feature made public. Every claim
+        needs a link to the code, PR, tag or CHANGELOG so Career Builder can check it.
+  - type: input
+    id: project
+    attributes:
+      label: Project and repo
+      placeholder: "spotify-curator (petekaik/spotify-curator)"
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of news
+      options: [Release, Major change, Made public, Other]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What changed or became public
+      description: Plain words, what runs today. Say what the agent did and what Pete decided.
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes:
+      label: Release notes or changelog link
+      description: Tag, release URL, CHANGELOG section or merged PRs, with commit SHAs.
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters for Pete's CV and portfolio
+      description: Which skill or proof point it shows (see BRAND.md), and any figure with its source line.
+    validations: { required: true }
+  - type: textarea
+    id: social
+    attributes:
+      label: Key points for social media (2 or 3)
+      placeholder: |
+        - problem it solves
+        - value or measured result
+        - what the human decided
+    validations: { required: true }
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before filing
+      options:
+        - label: The code or release is public, or this issue says it is private.
+          required: true
+        - label: No client names, secrets, home network addresses or email addresses.
+          required: true
