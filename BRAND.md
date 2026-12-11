@@ -99,7 +99,40 @@ still be able to tell that he has no interest in delivery done the old way.
 - Never "expert", "guru", "passionate", "visionary", "from good to great". Show the artefact.
 - AI is a co-developer, not magic: say what the agent did and what the human decided.
 - Client names stay confidential. Industry and scale are fine.
-- English for reach; Finnish posts are fine for Finnish-only projects.
+- One language per idea (see *LinkedIn posts* below). English when the topic should travel beyond
+  Finland; Finnish when the reader is a Finnish delivery leader.
+
+### LinkedIn posts
+
+Tuned on 11 Dec 2026 from the 30 Nov to 11 Dec campaign (analysis: `campaign/2026-12-analysis.md`).
+Fifteen posts is a small sample, so treat these as working rules and recheck them after each
+two-week block.
+
+- **Lead with experience.** The posts that got people to respond opened on a concrete moment from
+  Pete's own delivery work and drew one lesson for AI delivery (go/no-go evidence, reconciliation).
+  They were 4 of 15 posts and drew 15 of 29 engagements. Make about two in three posts this kind.
+- **Second: agent risk and value.** Posts about how much autonomy an agent gets, with the
+  risk/value point (#Guardrails). The English one was the only post seen to reach mostly outside
+  Pete's network (65% out-of-network).
+- **Project posts carry a delivery lesson** or they don't go out. The music-agent evaluation post
+  got 1 engagement from 723 impressions.
+- **No posts about the posting.** The four campaign-measurement posts got 1,462 impressions and 1
+  engagement. The promised results post is the last one.
+- **Shape:** a scene in the first line, so the point lands before "see more". 60 to 90 words, 120
+  at most. No lists, no em dashes.
+- **Hashtags:** #AIDelivery plus one of #QualityEngineering or #Guardrails (or #DigitalUpcycling
+  for hobby hardware). Drop #Measurement, #Evaluation and #ClaudeCode.
+- **One post a day at most, two or three a week**, Tue to Thu 08:30 Helsinki. Weekly impressions
+  fell 46% in week two, while Pete posted twice a day and showed most ideas twice.
+- **One language per idea.** Don't post the same idea in English and Finnish in the same week;
+  neither language won across seven pairs, so the second version mostly split one audience. A
+  Finnish rewrite of an older English post can run later as a new post.
+- **Links only when the click is the point** (a release, a write-up). Link posts sent the only
+  LinkedIn visitors to the site, about 15 in total, and none came after 3 Dec. The portfolio link
+  lives in the profile's Featured section.
+- **A question at the end only if it is real** and invites a peer to disagree.
+- **Judge a post by conversations, not impressions:** comments from delivery leaders, profile
+  viewers, new followers and messages from target roles.
 
 ### Writing that sounds like a person
 
@@ -263,7 +296,7 @@ platform renewal run with agile methods. Additional role: Cutover Lead.
 |---|---|---|
 | `Sync projects` GitHub Action | Rebuilds the project timeline and lists in `index.html` from the GitHub API; commits only if something changed | Daily 05:17 UTC, on push, or manually from the Actions tab |
 | You | Curate `FEATURED` blurbs and `LIVE` links in `.github/scripts/sync_projects.py`; edit the Career section in `index.html` | When a project or role is worth showing |
-| Weekly AI routine (optional) | Reviews the last week's repo activity, proposes blurb updates as a PR and drafts one LinkedIn post following this file | Weekly, once you approve setting it up |
+| Weekly AI routine | Reviews the last week's repo activity, proposes blurb updates as a PR and drafts two or three LinkedIn posts for the week following *LinkedIn posts* above, one language per idea. Every second Monday it reads Pete's latest LinkedIn analytics export (if he adds one to the PR) and reports which post types worked, comparing posts at the same age | Mondays 09:00 Helsinki |
 | Laptop QA session + Career Builder | QA files a `portfolio-news` issue (template in `.github/ISSUE_TEMPLATE/`) when something ships, changes a lot or goes public. Career Builder comments with draft portfolio copy and LinkedIn points, then labels it `portfolio-picked-up`; Pete decides what is published | Issue on release; Career Builder checks daily |
 
 
