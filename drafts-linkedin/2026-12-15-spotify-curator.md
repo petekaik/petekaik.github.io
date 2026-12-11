@@ -8,8 +8,12 @@ MusicBrainz, style playlists). The 6 Dec zero-playlist run is in spotify-curator
 "rock" dropped as a style (Pete, 10 Dec: too broad). The post says the fix works, so it needs that run.
 No date or campaign figures are quoted. Typefully's trial ends around 12 Dec, so Pete pastes this into LinkedIn.
 
+Revised 11 Dec 2026: Pete added the corporate angle (switching a provider or integration used to be a sizeable
+effort; AI acceleration already changes that). "Under twelve hours" = spotify-curator #23 opened 2026-12-08 10:21 UTC,
+PR #26 merged 21:54 UTC. First line takes QA's nit from PR #35 ("surfaced", since nobody knows when Spotify dropped genres).
+
 ## Suggested Tue 15 Dec 08:30 Helsinki, English
 
-Two vendor changes hit my weekly playlist curator in one week. On 6 December it built zero playlists: Last.fm had moved its API behind a paid plan. Then I found Spotify no longer returns artist genres, so my taste profile held none and part of the ranking did nothing. The first one I spotted in an empty weekly gift. The second showed up only when I measured the live profile. Both fixes use open music data (ListenBrainz, MusicBrainz, Deezer), and real genres made room for three weekly playlists in the styles I actually play. Local models wrote most of the code. If you build on someone else's API, measure what your system produces, because the vendor won't tell you.
+Two vendor changes surfaced in my weekly playlist curator in one week. Last.fm moved its API behind a paid plan, so the 6 December run built zero playlists. Spotify had stopped returning artist genres, which I only found by measuring the live profile. Moving discovery to open music data (ListenBrainz, MusicBrainz, Deezer) took under twelve hours from issue to merged code. Local models wrote most of it, and review gates checked it before it shipped. In my career, switching a service provider or rebuilding an integration has been a sizeable project of its own. AI acceleration is already shrinking that cost, and that changes how much vendor lock-in should weigh when you choose a platform.
 
 #AgenticAI #Guardrails
