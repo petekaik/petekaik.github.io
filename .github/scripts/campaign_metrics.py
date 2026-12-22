@@ -183,6 +183,9 @@ def report(path, out):
 {table(["Metric", "Start", "End", "Change", "%"], change_rows(data, "linkedin", {
     "profile_views_7d": "Profile views, last 7 days", "search_appearances_7d": "Search appearances, last 7 days",
     "followers": "Followers", "post_impressions_7d": "Post impressions, last 7 days"}))}
+<p class=note>The start reading is from 30 Nov, the first day of posting, so the impressions row does not compare two full weeks.
+LinkedIn's daily export shows 4 378 impressions in the first week and 2 343 in the second
+(<a href="https://github.com/{USER}/{USER}.github.io/blob/master/campaign/2026-12-analysis.md">analysis</a>).</p>
 <h2>Portfolio site <small>GoatCounter, no cookies</small></h2>
 <p class=kpis><b>{fmt(sum(visitors.values()))}</b> visitors in the campaign · <b>{fmt(li_refs)}</b> came from LinkedIn</p>
 {table(["Top referrers", "Visits"], [(html.escape(k), fmt(v)) for k, v in top(refs)]) if refs else "<p>No referrer data.</p>"}
